@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتحان مهارات التواصل - Communication Skills</title>
+<style>
+:root{--primary:#1a237e;--primary-light:#3949ab;--secondary:#0288d1;--success:#2e7d32;--danger:#c62828;--warning:#f57f17;--bg:#f0f4ff;--card:#ffffff;--text:#1a1a2e;--text-light:#5c6bc0;--border:#c5cae9;--shadow:0 4px 24px rgba(26,35,126,0.10);--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI','Arial',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;direction:rtl}
+.header{background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);color:#fff;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px rgba(0,0,0,0.18);flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:100}
+.header-title{font-size:1.15rem;font-weight:700}
+.header-sub{font-size:0.78rem;opacity:.85}
+.screen{display:none}.screen.active{display:block}
+.home-wrap{max-width:760px;margin:36px auto;padding:0 16px}
+.home-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:36px 30px;text-align:center}
+.home-icon{font-size:3.2rem;margin-bottom:12px}
+.home-card h2{font-size:1.65rem;color:var(--primary);margin-bottom:8px}
+.home-card p{color:#555;line-height:1.75;margin-bottom:20px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:20px 0}
+.stat-card{background:var(--bg);border-radius:10px;padding:14px;text-align:center}
+.stat-num{font-size:1.55rem;font-weight:800;color:var(--primary)}
+.stat-lbl{font-size:0.78rem;color:#666;margin-top:3px}
+.mode-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:22px 0 12px}
+.btn{padding:12px 26px;border:none;border-radius:30px;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-light);transform:translateY(-2px);box-shadow:0 4px 16px rgba(26,35,126,.25)}
+.btn-secondary{background:var(--secondary);color:#fff}
+.btn-secondary:hover{background:#0277bd;transform:translateY(-2px)}
+.btn-warning{background:var(--warning);color:#fff}
+.btn-warning:hover{background:#e65100;transform:translateY(-2px)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-danger:hover{background:#b71c1c;transform:translateY(-2px)}
+.btn-outline{background:transparent;border:2px solid var(--primary);color:var(--primary)}
+.btn-outline:hover{background:var(--primary);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+.btn-sm{padding:8px 16px;font-size:.82rem}
+.cover-wrap{max-width:920px;margin:28px auto;padding:0 16px}
+.cover-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+.cover-card h2{color:var(--primary);margin-bottom:18px;font-size:1.25rem}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th{background:var(--primary);color:#fff;padding:10px 8px;text-align:center}
+td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:center}
+tr:hover td{background:#e8eaf6}
+td:nth-child(2){text-align:right;padding-right:14px}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.74rem;font-weight:600}
+.badge-h{background:#ffebee;color:var(--danger)}
+.badge-m{background:#fff8e1;color:var(--warning)}
+.badge-l{background:#e8f5e9;color:var(--success)}
+.quiz-wrap{max-width:840px;margin:20px auto;padding:0 16px 40px}
+.quiz-hdr{background:var(--card);border-radius:var(--radius);padding:14px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.mode-badge{background:var(--primary);color:#fff;padding:4px 14px;border-radius:20px;font-size:.8rem;font-weight:600}
+.q-counter{font-size:.88rem;color:var(--text-light);font-weight:600}
+.quiz-stat-bar{font-size:.8rem;color:#555}
+.prog-wrap{background:var(--border);border-radius:10px;height:8px;overflow:hidden}
+.prog-bar{background:linear-gradient(90deg,var(--primary),var(--secondary));height:100%;border-radius:10px;transition:width .4s}
+.topic-lbl{font-size:.76rem;color:var(--text-light);margin-top:5px}
+.qnav-panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin-bottom:14px}
+.qnav-panel h4{font-size:.82rem;color:var(--text-light);margin-bottom:8px}
+.q-dots{display:flex;flex-wrap:wrap;gap:5px}
+.q-dot{width:28px;height:28px;border-radius:6px;border:2px solid var(--border);font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;background:#fff;color:var(--text)}
+.q-dot:hover{border-color:var(--primary)}
+.q-dot.current{border-color:var(--primary);background:var(--primary);color:#fff}
+.q-dot.answered{background:#c5cae9;border-color:#9fa8da}
+.q-dot.dot-correct{background:#a5d6a7;border-color:var(--success);color:#1b5e20}
+.q-dot.dot-wrong{background:#ef9a9a;border-color:var(--danger);color:#b71c1c}
+.q-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 22px;margin-bottom:16px}
+.q-text{font-size:1.03rem;font-weight:600;line-height:1.8;margin-bottom:20px;color:var(--text)}
+.q-num{background:var(--primary);color:#fff;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;margin-left:8px;vertical-align:middle;flex-shrink:0}
+.opts{list-style:none;display:flex;flex-direction:column;gap:10px}
+.opt{border:2px solid var(--border);border-radius:10px;padding:12px 14px;cursor:pointer;transition:all .18s;font-size:.93rem;display:flex;align-items:flex-start;gap:9px;line-height:1.5}
+.opt:hover:not(.opt-disabled){border-color:var(--primary-light);background:#e8eaf6}
+.opt.opt-selected{border-color:var(--primary);background:#e8eaf6}
+.opt.opt-correct{border-color:var(--success);background:#e8f5e9;color:var(--success);font-weight:600}
+.opt.opt-wrong{border-color:var(--danger);background:#ffebee;color:var(--danger)}
+.opt.opt-disabled{cursor:default}
+.opt-letter{background:var(--primary);color:#fff;border-radius:6px;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:700;flex-shrink:0;margin-top:1px}
+.opt.opt-correct .opt-letter{background:var(--success)}
+.opt.opt-wrong .opt-letter{background:var(--danger)}
+.exp-box{margin-top:14px;background:#e3f2fd;border-right:4px solid var(--secondary);border-radius:8px;padding:12px 14px;font-size:.88rem;line-height:1.7;color:#0d47a1}
+.exp-box strong{display:block;margin-bottom:3px;font-size:.9rem}
+.quiz-nav{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:6px}
+.nav-group{display:flex;gap:8px;flex-wrap:wrap}
+.res-wrap{max-width:900px;margin:22px auto;padding:0 16px 40px}
+.res-hero{background:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);color:#fff;border-radius:var(--radius);padding:30px 24px;text-align:center;margin-bottom:20px;box-shadow:var(--shadow)}
+.score-circle{width:116px;height:116px;border-radius:50%;background:rgba(255,255,255,.15);border:4px solid rgba(255,255,255,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 14px}
+.score-pct{font-size:2.3rem;font-weight:800}
+.score-lbl{font-size:.72rem;opacity:.85}
+.res-hero h2{font-size:1.35rem;margin-bottom:6px}
+.res-hero p{opacity:.9;font-size:.92rem}
+.res-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin-bottom:20px}
+.res-stat{background:var(--card);border-radius:10px;padding:14px;text-align:center;box-shadow:var(--shadow)}
+.res-val{font-size:1.75rem;font-weight:800}
+.res-lbl{font-size:.76rem;color:#666;margin-top:3px}
+.v-ok{color:var(--success)}.v-err{color:var(--danger)}.v-tot{color:var(--primary)}.v-skip{color:var(--warning)}
+.ch-perf{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:20px}
+.ch-perf h3{color:var(--primary);margin-bottom:14px;font-size:1.05rem}
+.ch-row{margin-bottom:12px}
+.ch-lbl{font-size:.85rem;margin-bottom:4px;display:flex;justify-content:space-between}
+.ch-bar-wrap{background:var(--border);border-radius:6px;height:9px;overflow:hidden}
+.ch-bar{height:100%;border-radius:6px;transition:width .6s}
+.cb-good{background:var(--success)}.cb-med{background:var(--warning)}.cb-bad{background:var(--danger)}
+.review-sec{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:20px}
+.review-sec h3{color:var(--primary);margin-bottom:14px;font-size:1.05rem}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filter-btn{padding:5px 14px;border-radius:20px;border:2px solid var(--border);background:#fff;cursor:pointer;font-size:.8rem;font-family:inherit;transition:all .15s}
+.filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.rev-item{border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px}
+.rev-item.rev-ok{border-right:4px solid var(--success)}
+.rev-item.rev-err{border-right:4px solid var(--danger)}
+.rev-item.rev-skip{border-right:4px solid var(--warning)}
+.rev-q{font-size:.91rem;font-weight:600;margin-bottom:8px;line-height:1.65}
+.rev-ans{display:flex;flex-direction:column;gap:4px;font-size:.83rem}
+.rev-row{display:flex;gap:8px;align-items:flex-start}
+.rev-lbl{font-weight:700;min-width:115px;flex-shrink:0}
+.c-ok{color:var(--success)}.c-err{color:var(--danger)}
+.rev-exp{margin-top:7px;font-size:.81rem;background:#e3f2fd;padding:8px 11px;border-radius:6px;color:#0d47a1;line-height:1.6}
+.action-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.timer{background:rgba(255,255,255,.18);border-radius:20px;padding:4px 14px;font-size:.86rem;font-weight:700}
+.timer.t-warn{color:#ff8f00;background:#fff8e1}
+.timer.t-danger{color:var(--danger);background:#ffebee;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#323232;color:#fff;padding:11px 22px;border-radius:30px;font-size:.88rem;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.ch-selector{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.ch-btn{background:var(--card);border:2px solid var(--border);border-radius:10px;padding:12px 14px;cursor:pointer;text-align:right;font-family:inherit;font-size:.88rem;transition:all .18s;color:var(--text)}
+.ch-btn:hover{border-color:var(--primary);background:#e8eaf6}
+.ch-btn .ch-count{font-size:.76rem;color:#888;display:block;margin-top:3px}
+.divider{text-align:center;margin:14px 0;color:#aaa;font-size:.82rem}
+@media(max-width:600px){.home-card{padding:22px 14px}.q-card{padding:16px 12px}.btn{padding:10px 16px;font-size:.88rem}.res-hero{padding:20px 12px}table{font-size:.76rem}th,td{padding:6px 3px}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div>
+    <div class="header-title">&#x1F4DA; مهارات التواصل | Communication Skills</div>
+    <div class="header-sub">الجامعة الوطنية الخاصة &nbsp;|&nbsp; د. وضاح ملوك &nbsp;|&nbsp; كلية الهندسة</div>
+  </div>
+  <div id="headerTimer" class="timer" style="display:none"></div>
+</div>
+
+<div id="homeScreen" class="screen active">
+  <div class="home-wrap">
+    <div class="home-card">
+      <div class="home-icon">&#x1F393;</div>
+      <h2>بنك أسئلة مهارات التواصل الشامل</h2>
+      <p>يغطي جميع محاور المقرر (محاضرات 1-7) والجزء العملي بـ 150 سؤالاً.<br>اختر وضع الدراسة للتغذية الراجعة الفورية، أو وضع الامتحان لمحاكاة الاختبار الحقيقي.</p>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-num">150</div><div class="stat-lbl">سؤال MCQ</div></div>
+        <div class="stat-card"><div class="stat-num">7+</div><div class="stat-lbl">محاور دراسية</div></div>
+        <div class="stat-card"><div class="stat-num">90%+</div><div class="stat-lbl">جاهزية الامتحان</div></div>
+        <div class="stat-card"><div class="stat-num" id="incorrectCount">0</div><div class="stat-lbl">خاطئة محفوظة</div></div>
+      </div>
+      <div class="divider">── اختر وضع الاختبار ──</div>
+      <div class="mode-btns">
+        <button class="btn btn-primary" onclick="startQuiz('study','all')">&#x1F4D6; وضع الدراسة (كل الأسئلة)</button>
+        <button class="btn btn-secondary" onclick="startQuiz('exam','all')">&#x270F;&#xFE0F; وضع الامتحان (150 سؤال)</button>
+      </div>
+      <div class="divider">── اختبر نفسك حسب المحور ──</div>
+      <div class="ch-selector" id="chSel"></div>
+      <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-warning" id="retryBtn" onclick="startRetry()" style="display:none">&#x1F501; إعادة الأسئلة الخاطئة</button>
+        <button class="btn btn-outline" onclick="showCoverage()">&#x1F4CA; جدول التغطية</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="coverageScreen" class="screen">
+  <div class="cover-wrap">
+    <div class="cover-card">
+      <h2>&#x1F4CA; جدول تغطية المقرر</h2>
+      <table>
+        <thead><tr><th>#</th><th>الموضوع / المحور</th><th>عدد الأسئلة</th><th>نسبة التغطية</th><th>الأهمية</th></tr></thead>
+        <tbody id="coverTbody"></tbody>
+      </table>
+      <div style="margin-top:18px;text-align:center">
+        <button class="btn btn-primary" onclick="showScreen('homeScreen')">&#x2190; العودة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="quizScreen" class="screen">
+  <div class="quiz-wrap">
+    <div class="quiz-hdr">
+      <div class="quiz-meta">
+        <span class="mode-badge" id="modeBadge">وضع الدراسة</span>
+        <span class="q-counter" id="qCounter">السؤال 1 من 150</span>
+        <span class="quiz-stat-bar" id="quizStats">&#x2705; 0 &nbsp;&#x274C; 0</span>
+      </div>
+      <div class="prog-wrap"><div class="prog-bar" id="progBar" style="width:0%"></div></div>
+      <div class="topic-lbl" id="topicLbl"></div>
+    </div>
+    <div class="qnav-panel">
+      <h4>التنقل السريع بين الأسئلة:</h4>
+      <div class="q-dots" id="qDots"></div>
+    </div>
+    <div class="q-card">
+      <div class="q-text" id="qText"></div>
+      <ul class="opts" id="optsList"></ul>
+      <div class="exp-box" id="expBox" style="display:none"></div>
+    </div>
+    <div class="quiz-nav">
+      <div class="nav-group">
+        <button class="btn btn-outline btn-sm" id="prevBtn" onclick="navigate(-1)">&#x2192; السابق</button>
+        <button class="btn btn-outline btn-sm" id="nextBtn" onclick="navigate(1)">التالي &#x2190;</button>
+      </div>
+      <div class="nav-group">
+        <button class="btn btn-primary btn-sm" id="submitBtn" style="display:none" onclick="submitExam()">&#x1F4CA; إنهاء وعرض النتائج</button>
+        <button class="btn btn-danger btn-sm" onclick="confirmExit()">&#x2716; خروج</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="resultsScreen" class="screen">
+  <div class="res-wrap">
+    <div class="res-hero">
+      <div class="score-circle">
+        <div class="score-pct" id="resPct">0%</div>
+        <div class="score-lbl">النتيجة النهائية</div>
+      </div>
+      <h2 id="resGrade">ممتاز!</h2>
+      <p id="resMsg"></p>
+    </div>
+    <div class="res-stats">
+      <div class="res-stat"><div class="res-val v-tot" id="rTot">0</div><div class="res-lbl">إجمالي الأسئلة</div></div>
+      <div class="res-stat"><div class="res-val v-ok" id="rOk">0</div><div class="res-lbl">إجابات صحيحة</div></div>
+      <div class="res-stat"><div class="res-val v-err" id="rErr">0</div><div class="res-lbl">إجابات خاطئة</div></div>
+      <div class="res-stat"><div class="res-val v-skip" id="rSkip">0</div><div class="res-lbl">لم تُجَب</div></div>
+    </div>
+    <div class="ch-perf">
+      <h3>&#x1F4C8; الأداء حسب المحور</h3>
+      <div id="chPerfDiv"></div>
+    </div>
+    <div class="review-sec">
+      <h3>&#x1F4CB; مراجعة شاملة للإجابات</h3>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterRev('all',this)">الكل</button>
+        <button class="filter-btn" onclick="filterRev('wrong',this)">&#x274C; الخاطئة</button>
+        <button class="filter-btn" onclick="filterRev('ok',this)">&#x2705; الصحيحة</button>
+        <button class="filter-btn" onclick="filterRev('skip',this)">&#x25FB; غير مجاب</button>
+      </div>
+      <div id="revList"></div>
+    </div>
+    <div class="action-btns">
+      <button class="btn btn-primary" onclick="startQuiz('study','all')">&#x1F4D6; دراسة مجدداً</button>
+      <button class="btn btn-secondary" onclick="startQuiz('exam','all')">&#x270F;&#xFE0F; امتحان جديد</button>
+      <button class="btn btn-warning" id="retryResBtn" onclick="startRetry()" style="display:none">&#x1F501; إعادة الخاطئة</button>
+      <button class="btn btn-outline" onclick="showScreen('homeScreen')">&#x1F3E0; الرئيسية</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const QB=[
+{id:1,ch:"ch1",topic:"مفهوم التواصل وتعريفه",text:"ما التعريف الأكثر شمولاً للتواصل وفق المقرر؟",opts:["إرسال رسالة من شخص لآخر","عملية إنتاج ونقل وتبادل المعلومات والأفكار والآراء والمشاعر من شخص إلى آخر بقصد التأثير فيه وإحداث استجابة","عملية نقل الرسائل بين شخصين","الحديث الشفهي بين طرفين"],ans:1,exp:"التواصل الشامل: عملية إنتاج ونقل وتبادل المعلومات والأفكار والآراء والمشاعر بقصد التأثير وإحداث استجابة."},
+{id:2,ch:"ch1",topic:"مفهوم التواصل وتعريفه",text:"وفق أبسط تعريفات التواصل، فإنه:",opts:["إرسال معلومات من جهة لأخرى","عملية نقل الرسائل وتفسيرها بين شخصين أو أكثر","المحادثة الصوتية فقط","التواصل الكتابي الرسمي"],ans:1,exp:"أبسط تعريف: عملية نقل الرسائل وتفسيرها بين شخصين أو أكثر."},
+{id:3,ch:"ch1",topic:"مفهوم التواصل وتعريفه",text:"التواصل عملية بين طرفين بهدف:",opts:["إرسال رسائل أحادية الاتجاه","الوصول إلى فهم مشترك حول موضوع محدد","تسجيل المعلومات فقط","نشر الإعلانات"],ans:1,exp:"هدف التواصل الجوهري: الوصول إلى فهم مشترك حول موضوع محدد."},
+{id:4,ch:"ch1",topic:"مفهوم التواصل وتعريفه",text:"التعريف الشامل للتواصل يزيد على البسيط بإضافة:",opts:["شرط الكتابة","قصد التأثير في المستقبل وإحداث استجابة","وجود وسيلة إعلامية","شرط التزامن"],ans:1,exp:"التعريف الشامل يؤكد على قصد التأثير وإحداث استجابة لدى المستقبل."},
+{id:5,ch:"ch1",topic:"مفهوم التواصل وتعريفه",text:"كلمة 'تواصل' في سياق المقرر تعني:",opts:["الاتصال الهاتفي فقط","عملية التبادل والنقل الشاملة للمعلومات والأفكار بين طرفين أو أكثر","الاتصال الكتابي الرسمي","البث الإذاعي والتلفزيوني"],ans:1,exp:"التواصل: عملية تبادل شاملة للمعلومات والأفكار والمشاعر بين أطراف متعددة."},
+{id:6,ch:"ch1",topic:"عناصر التواصل",text:"ما هي العناصر الأساسية لعملية التواصل؟",opts:["المتحدث والمستمع فقط","المرسل والرسالة والمستقبل ورجع الصدى","الكاتب والقارئ والموضوع","الباث والمستقبل والتشويش"],ans:1,exp:"العناصر الأربعة الأساسية: المرسل + الرسالة + المستقبل + رجع الصدى."},
+{id:7,ch:"ch1",topic:"عناصر التواصل",text:"'رجع الصدى' في عملية التواصل هو:",opts:["الرسالة الأصلية","الاستجابة التي يرسلها المستقبل إلى المرسل مؤكداً وصول الرسالة","وسيلة التواصل","التشويش البيئي"],ans:1,exp:"رجع الصدى: ما يرسله المستقبل للمرسل من استجابة تثبت وصول الرسالة وفهمها."},
+{id:8,ch:"ch1",topic:"عناصر التواصل",text:"في مخطط عناصر التواصل الرسالة تنتقل:",opts:["من المستقبل إلى المرسل","من المرسل إلى المستقبل","من الوسيلة إلى الرسالة","من رجع الصدى إلى الرسالة"],ans:1,exp:"الرسالة تنتقل من المرسل إلى المستقبل، ثم يعود رجع الصدى من المستقبل إلى المرسل."},
+{id:9,ch:"ch1",topic:"عناصر التواصل",text:"عملية التواصل بين طرفين تعتبر:",opts:["أحادية الاتجاه","ثنائية الاتجاه تشمل إرسالاً واستقبالاً ورجع صدى","تلقائية لا تحتاج جهداً","تقنية بحتة"],ans:1,exp:"التواصل عملية ثنائية الاتجاه: إرسال + استقبال + رجع صدى."},
+{id:10,ch:"ch1",topic:"أهمية التواصل",text:"أيٌّ من الآتي يعبّر عن أهميات التواصل الأربع وفق المقرر؟",opts:["يقلل التكاليف المالية","يولّد المعرفة ويغير السلوك ويزيد الطلب على الخدمات ويحافظ على الاستمرارية","يعوّض غياب العمل الجماعي","يلغي الحاجة إلى الاجتماعات"],ans:1,exp:"أهميات التواصل الأربع: يولّد المعرفة - يغير السلوك - يزيد الطلب على الخدمات - يحافظ على الاستمرارية."},
+{id:11,ch:"ch1",topic:"أهمية التواصل",text:"مراحل تغيير السلوك عبر التواصل هي:",opts:["الاستقبال والإرسال والتغذية الراجعة","المعرفة والموافقة والنية والممارسة والدعوة والتأييد","الإعلان والبيع والتسليم","الفهم والحفظ والتطبيق"],ans:1,exp:"مراحل تغيير السلوك: المعرفة ← الموافقة ← النية ← الممارسة ← الدعوة والتأييد."},
+{id:12,ch:"ch1",topic:"أهمية التواصل",text:"أيٌّ مما يلي ليس من أهميات التواصل المذكورة في المقرر؟",opts:["يولّد المعرفة","يحافظ على الاستمرارية","يقلّل من النفقات التشغيلية","يزيد الطلب على الخدمات"],ans:2,exp:"أهميات التواصل: يولّد المعرفة - يغير السلوك - يزيد الطلب - يحافظ على الاستمرارية. تقليل النفقات ليست منها."},
+{id:13,ch:"ch1",topic:"أشكال التواصل",text:"كم شكلاً للتواصل ذكرها المقرر؟",opts:["3 أشكال","4 أشكال","5 أشكال","6 أشكال"],ans:2,exp:"خمسة أشكال: لفظي منطوق - لفظي مكتوب - غير لفظي - رسوم وصور - مختلط."},
+{id:14,ch:"ch1",topic:"أشكال التواصل",text:"التواصل اللفظي المنطوق يعتمد على:",opts:["الإيماءات والرموز","الكلمات المنطوقة صوتياً","الكتابة والتدوين","الصور والرسوم"],ans:1,exp:"التواصل اللفظي المنطوق يعتمد على الكلمات المنطوقة صوتياً."},
+{id:15,ch:"ch1",topic:"أشكال التواصل",text:"أيٌّ مما يلي مثال على التواصل غير اللفظي؟",opts:["الرسالة الإلكترونية","المكالمة الهاتفية","الإيماءات والمشاعر والرموز الجسدية","التقرير الكتابي"],ans:2,exp:"التواصل غير اللفظي: الرموز والإيماءات والمشاعر وتعبيرات الوجه وحركات الجسم."},
+{id:16,ch:"ch1",topic:"أشكال التواصل",text:"التواصل المختلط عبر وسائل الإعلام يجمع:",opts:["الصوت والصمت فقط","أشكالاً متعددة من الصوت والصورة والكلمة والحركة","الكتابة اليدوية فقط","المحادثة الشخصية فقط"],ans:1,exp:"التواصل المختلط يجمع: صوت + صورة + كلمة + حركة في آنٍ واحد."},
+{id:17,ch:"ch1",topic:"أشكال التواصل",text:"المقابلة الشخصية الوجهية تصنّف ضمن:",opts:["تواصل لفظي مكتوب","تواصل مختلط فقط","تواصل لفظي منطوق مع عناصر غير لفظية","تواصل من خلال الرسوم"],ans:2,exp:"المقابلة الوجهية تجمع: التواصل اللفظي المنطوق + عناصر غير لفظية كتعابير الوجه والإيماءات."},
+{id:18,ch:"ch2",topic:"مقومات نجاح التواصل",text:"كم عدد مقومات نجاح التواصل وفق المقرر؟",opts:["3","4","5","6"],ans:2,exp:"خمسة مقومات: تحديد هدف التواصل - تحديد جمهور التواصل - توافر بيئة ملائمة - توافر فرصة للتفاعل - تقييم أثر التواصل."},
+{id:19,ch:"ch2",topic:"مقومات نجاح التواصل",text:"المقوّم الأول لنجاح التواصل هو:",opts:["تحديد جمهور التواصل","تحديد هدف التواصل بوضوح","توافر البيئة الملائمة","تقييم الأثر"],ans:1,exp:"المقوّم الأول: تحديد هدف التواصل بوضوح قبل البدء."},
+{id:20,ch:"ch2",topic:"مقومات نجاح التواصل",text:"'تقييم أثر التواصل' كمقوّم لنجاحه يعني:",opts:["إنهاء التواصل بسرعة","قياس مدى تحقيق الهدف المنشود من عملية التواصل","رفع تقارير للإدارة فقط","تقييم أداء المرسل فقط"],ans:1,exp:"تقييم أثر التواصل: قياس مدى تحقيق الهدف وتأثير العملية على المستقبل."},
+{id:21,ch:"ch2",topic:"المشكلة الشائعة في التواصل",text:"المشكلات الشائعة الثلاث في التواصل وفق المقرر هي:",opts:["ضعف الصوت وقلة الخبرة وغياب الوسيلة","غموض الهدف والاستخفاف بالمستقبل والتوقع المبالغ في تأثير العملية الاتصالية","عدم وجود جمهور وطول الرسالة وضعف الإضاءة","غياب التكنولوجيا وقلة الوقت والضوضاء"],ans:1,exp:"المشكلات الثلاث: غموض الهدف - الاستخفاف بالمستقبل - التوقع المبالغ في تأثير العملية الاتصالية."},
+{id:22,ch:"ch2",topic:"المشكلة الشائعة في التواصل",text:"'الاستخفاف بالمستقبل' كمشكلة شائعة يعني:",opts:["الاهتمام الزائد بالمستقبل","عدم أخذ المستقبل بعين الاعتبار وإهمال خصائصه وقدراته","الاستماع الجيد للمستقبل","تعظيم دور المستقبل"],ans:1,exp:"الاستخفاف بالمستقبل: عدم مراعاة خصائصه وقدراته وإهمال تأثير ذلك على التواصل."},
+{id:23,ch:"ch2",topic:"مبادئ التواصل الفعال",text:"مبدأ 'لماذا؟' في التواصل الفعال يعني:",opts:["تحديد مضمون الرسالة","ضرورة تحديد الهدف من التواصل","تحديد الجمهور المستهدف","تحديد الوسيلة المناسبة"],ans:1,exp:"'لماذا؟' = ضرورة تحديد الهدف من التواصل."},
+{id:24,ch:"ch2",topic:"مبادئ التواصل الفعال",text:"مبدأ 'ماذا؟' في التواصل الفعال يعني:",opts:["تحديد الهدف من التواصل","ضرورة تحديد مضمون الرسالة وماذا سنقول","تحديد الشخص المستهدف","تحديد المكان المناسب"],ans:1,exp:"'ماذا؟' = ضرورة تحديد مضمون الرسالة بدقة وماذا سنقول."},
+{id:25,ch:"ch2",topic:"مبادئ التواصل الفعال",text:"مبدأ 'من؟' في التواصل الفعال يشير إلى:",opts:["وسيلة التواصل المستخدمة","الوقت المناسب للتواصل","تحديد الشخص المستهدف من التواصل ومعرفة خصائصه","المكان المناسب للتواصل"],ans:2,exp:"'من؟' = تحديد الشخص المستهدف ومعرفة خصائصه واحتياجاته."},
+{id:26,ch:"ch2",topic:"مبادئ التواصل الفعال",text:"مبدأ 'كيف؟' في التواصل الفعال يشير إلى:",opts:["هدف التواصل","الوسيلة المناسبة التي ستستخدم في التواصل","الشخص المستهدف","الوقت المناسب للتواصل"],ans:1,exp:"'كيف؟' = اختيار الوسيلة المناسبة للتواصل."},
+{id:27,ch:"ch2",topic:"مبادئ التواصل الفعال",text:"مبدأ 'متى؟' في التواصل الفعال يعني:",opts:["تحديد هدف التواصل","الوقت المناسب للتواصل مع الطرف الآخر","اختيار وسيلة التواصل","مضمون الرسالة"],ans:1,exp:"'متى؟' = اختيار الوقت المناسب للتواصل مع الطرف الآخر."},
+{id:28,ch:"ch2",topic:"مبادئ التواصل الفعال",text:"مبدأ 'أين؟' في التواصل الفعال يشير إلى:",opts:["مضمون الرسالة","هوية المرسل","المكان المناسب الذي سيتم فيه التواصل مع الطرف الآخر","الوسيلة المستخدمة"],ans:2,exp:"'أين؟' = المكان المناسب الذي سيتم فيه التواصل."},
+{id:29,ch:"ch2",topic:"مبادئ التواصل الفعال",text:"كم عدد المبادئ الأساسية للتواصل الفعال بين طرفين؟",opts:["4 مبادئ","5 مبادئ","6 مبادئ","7 مبادئ"],ans:2,exp:"ستة مبادئ: لماذا؟ - ماذا؟ - من؟ - كيف؟ - متى؟ - أين؟"},
+{id:30,ch:"ch2",topic:"التواصل الفعال",text:"التواصل الفعّال هو:",opts:["الحديث بصوت مرتفع لجمهور كبير","نقل الرسالة الملائمة للجمهور الملائم عبر الوسيلة الملائمة في الوقت الملائم لتحقيق هدف ملائم","إرسال رسائل متعددة لنفس الشخص","استخدام أكثر من وسيلة في آنٍ واحد"],ans:1,exp:"التواصل الفعّال: رسالة ملائمة + جمهور ملائم + وسيلة ملائمة + وقت ملائم + هدف ملائم."},
+{id:31,ch:"ch2",topic:"التواصل الفعال",text:"عوامل التفاعل الفعّال الخمسة بين أطراف التواصل هي:",opts:["الصوت والإضاءة والمكان","الاستماع الفعّال والتعبير الواضح والاحترام المتبادل والتغذية الراجعة والتعاطف","رفع الصوت وتكرار الرسالة","استخدام التكنولوجيا الحديثة"],ans:1,exp:"عوامل التفاعل الفعّال: الاستماع الفعّال - التعبير الواضح - الاحترام المتبادل - التغذية الراجعة - التعاطف."},
+{id:32,ch:"ch2",topic:"بيئة التواصل الملائمة",text:"من عوامل توافر بيئة ملائمة للتواصل:",opts:["إغلاق قنوات التواصل","الثقة والاحترام والشفافية والدعم والتشجيع والتكنولوجيا المناسبة والتنوع والشمولية","الصمت التام","التواصل أحادي الاتجاه"],ans:1,exp:"عوامل البيئة الملائمة: الثقة والاحترام - الشفافية - الدعم والتشجيع - التكنولوجيا المناسبة - التنوع والشمولية."},
+{id:33,ch:"ch2",topic:"تقييم أثر التواصل",text:"أيٌّ من الطرق التالية يستخدم لتقييم أثر التواصل؟",opts:["زيادة ميزانية التواصل","استخدام الاستبيانات والمقابلات وتحليل الأداء والملاحظات المباشرة ومؤشرات الأداء الرئيسية","رفع عدد وسائل التواصل","تجاهل التغذية الراجعة"],ans:1,exp:"طرق تقييم أثر التواصل: استبيانات ومقابلات - تحليل الأداء - ملاحظات مباشرة - مؤشرات KPIs - تحليل البيانات."},
+{id:34,ch:"ch3",topic:"معوقات التواصل - المرسل",text:"معوقات التواصل المتعلقة بالمرسل هي:",opts:["عدم ملاءمة الرسالة من حيث الشكل","تشويشات نفسية أو عقلية أو جسدية في شخصية المرسل تؤثر على طبيعة الرسالة وإرسالها","عدم ملاءمة الوسيلة المستخدمة","إغفال البيئة الاجتماعية"],ans:1,exp:"معوقات المرسل: تشويشات نفسية أو عقلية أو جسدية تؤثر على صياغة الرسالة وإرسالها."},
+{id:35,ch:"ch3",topic:"معوقات التواصل - المرسل",text:"مثال على معوقات المرسل:",opts:["غموض الرسالة من حيث الشكل","الشخص الخائف أو المريض أو المرهق يكون أقل قدرة على التواصل بطريقة سليمة وواضحة","عدم مناسبة وقت التواصل","اختلاف البيئة الاجتماعية"],ans:1,exp:"مثال معوقات المرسل: الخوف أو المرض أو الإرهاق يجعل المرسل أقل قدرة على التواصل بطريقة سليمة."},
+{id:36,ch:"ch3",topic:"معوقات التواصل - الرسالة",text:"معوقات التواصل المتعلقة بالرسالة تعني:",opts:["تشويشات المرسل الشخصية","عدم ملاءمة الرسالة من حيث الشكل أو الحجم أو المضمون","عدم مناسبة وسيلة التواصل","سمات المستقبل السلبية"],ans:1,exp:"معوقات الرسالة: عدم ملاءمتها من حيث الشكل أو الحجم أو المضمون للهدف المطلوب."},
+{id:37,ch:"ch3",topic:"معوقات التواصل - الوسيلة",text:"معوقات الوسيلة في التواصل تتمثل في:",opts:["ضعف مهارات المرسل","عدم ملاءمة وسيلة التواصل المستخدمة مع محتوى الرسالة وطبيعة المرسل إليه","مزاج المستقبل السيئ","الجو العام للمكان"],ans:1,exp:"معوقات الوسيلة: عدم ملاءمتها مع محتوى الرسالة وطبيعة المرسل إليه."},
+{id:38,ch:"ch3",topic:"معوقات التواصل - الوسيلة",text:"مثال كلاسيكي على معوقات وسيلة التواصل هو:",opts:["استخدام الصوت الهادئ في المحاضرات","استخدام التليفون لطلب يد فتاة في الزواج","الكتابة بخط واضح","استخدام الميكروفون في القاعة"],ans:1,exp:"استخدام التليفون لطلب يد فتاة في الزواج: وسيلة غير ملائمة لهذا الموضوع الحساس."},
+{id:39,ch:"ch3",topic:"معوقات التواصل - الوسيلة",text:"مثال آخر على معوقات وسيلة التواصل:",opts:["الكتابة بخط واضح","استخدام البريد الإلكتروني لإرسال تحيات لجدة مقيمة في القرية لا تستخدم الإنترنت","استخدام الهاتف بين موظفين في نفس المكتب","استخدام التلفزيون للإعلانات"],ans:1,exp:"إرسال بريد إلكتروني لجدة في القرية (لا تستخدم الإنترنت): وسيلة غير ملائمة للمستقبل."},
+{id:40,ch:"ch3",topic:"معوقات التواصل - المستقبل",text:"معوقات التواصل المتعلقة بالمستقبل تشمل:",opts:["عدم وضوح الرسالة","سمات شخصية المستقبل وما يتصل بها من وضع مزاجي أو أخلاقي أو تشويشات عقلية أو نفسية أو جسدية","عدم ملاءمة الوسيلة","إغفال البيئة الاجتماعية"],ans:1,exp:"معوقات المستقبل: شخصيته وحالته المزاجية والأخلاقية والتشويشات العقلية والنفسية والجسدية."},
+{id:41,ch:"ch3",topic:"معوقات التواصل - البيئة",text:"معوقات التواصل البيئية تتعلق بـ:",opts:["ضعف مهارات المرسل","إغفال أطراف التواصل لعناصر البيئة الاجتماعية أو المناخ الذي تجري فيه عملية التواصل","عدم وضوح الرسالة","ضعف وسيلة التواصل"],ans:1,exp:"معوقات البيئة: إغفال عناصر البيئة الاجتماعية والمناخ السائد أثناء التواصل."},
+{id:42,ch:"ch3",topic:"معوقات التواصل - البيئة",text:"مثال على معوقات بيئة التواصل:",opts:["عدم وضوح الرسالة","الخوض في نكات وضحك مع شخص في مأتم","استخدام وسيلة غير ملائمة","غموض هدف التواصل"],ans:1,exp:"الخوض في نكات مع شخص في مأتم: تجاهل للمناخ الحزين للمناسبة."},
+{id:43,ch:"ch3",topic:"معوقات التواصل - عامة",text:"كم عدد أنواع معوقات التواصل المذكورة في المقرر؟",opts:["3","4","5","6"],ans:2,exp:"خمسة أنواع: معوقات المرسل - الرسالة - الوسيلة - المستقبل - البيئة."},
+{id:44,ch:"ch3",topic:"معوقات التواصل - عامة",text:"رسالة طبية بمصطلحات تقنية لمريض عامي، ما نوع المعوّق؟",opts:["معوق المرسل","معوق الرسالة (مضمون غير ملائم للمستقبل)","معوق الوسيلة","معوق البيئة"],ans:1,exp:"مصطلحات تقنية لمريض غير متخصص = معوق الرسالة (مضمون غير ملائم)."},
+{id:45,ch:"ch3",topic:"معوقات التواصل - عامة",text:"الترتيب المنطقي لأنواع معوقات التواصل:",opts:["المستقبل، الرسالة، المرسل، البيئة، الوسيلة","المرسل، الرسالة، الوسيلة، المستقبل، البيئة","البيئة، المرسل، المستقبل، الرسالة، الوسيلة","الوسيلة، المستقبل، البيئة، المرسل، الرسالة"],ans:1,exp:"الترتيب المنطقي: المرسل - الرسالة - الوسيلة - المستقبل - البيئة."},
+{id:46,ch:"ch4",topic:"أهمية الاستماع والإنصات",text:"الاستماع يعدّ:",opts:["أقل مهارات التواصل أهمية","أهم مهارات التواصل وأكثرها إهمالاً من جانبنا","مهارة ثانوية لا تحتاج تدريباً","مهارة بديهية يمتلكها الجميع"],ans:1,exp:"الاستماع هو أهم مهارات التواصل وأكثرها إهمالاً من جانبنا في آنٍ واحد."},
+{id:47,ch:"ch4",topic:"إحصاءات الاستماع",text:"المستمع يفهم بمعدل كم بالمئة مما سمعه بعد الحديث مباشرة؟",opts:["25%","50%","75%","100%"],ans:1,exp:"مباشرة بعد الحديث: فهم 50%. بعد 48 ساعة: ينخفض لـ 25% أو أقل."},
+{id:48,ch:"ch4",topic:"إحصاءات الاستماع",text:"خلال 48 ساعة ينخفض مستوى فهم ما سمعناه إلى:",opts:["40%","30%","25% أو أقل","10%"],ans:2,exp:"خلال 48 ساعة: ينخفض من 50% إلى 25% أو أقل."},
+{id:49,ch:"ch4",topic:"إحصاءات الاستماع",text:"ما نسبة ساعات العمل التي تقضى في عمليات التواصل الكلية؟",opts:["40%","60%","80%","50%"],ans:2,exp:"80% من ساعات العمل تقضى في عمليات التواصل (حديث وإنصات)."},
+{id:50,ch:"ch4",topic:"إحصاءات الاستماع",text:"ما النسبة التي يقضيها الإنسان في الاستماع من إجمالي وقته؟",opts:["20%","30%","50%","70%"],ans:2,exp:"50% من وقت الإنسان يقضى في الاستماع."},
+{id:51,ch:"ch4",topic:"إحصاءات الاستماع",text:"العقل البشري يستطيع التفكير بمعدل 60 كلمة/دقيقة، بينما يستطيع السمع حتى:",opts:["100 كلمة/دقيقة","200 كلمة/دقيقة","300 كلمة/دقيقة","500 كلمة/دقيقة"],ans:2,exp:"التفكير: 60 كلمة/دقيقة - السمع: 300 كلمة/دقيقة - النطق: 125 كلمة/دقيقة."},
+{id:52,ch:"ch4",topic:"إحصاءات الاستماع",text:"وفق الإحصاءات، يستمع المرء يومياً بمقدار:",opts:["مقالة صحفية","كتاب متوسط الحجم","كتاب كل أسبوع","بضع صفحات فقط"],ans:1,exp:"يستمع يومياً = كتاب متوسط. يتحدث أسبوعياً = كتاب. يقرأ شهرياً = كتاب. يكتب سنوياً = كتاب."},
+{id:53,ch:"ch4",topic:"إحصاءات الاستماع",text:"وفق بحث أسلوب تعلم الأطفال، ما نسبة تعلمهم عن طريق القراءة؟",opts:["17%","22%","25%","35%"],ans:3,exp:"توزيع تعلم الأطفال: 35% قراءة - 25% استماع - 22% كلام ومحادثة - 17% كتابة."},
+{id:54,ch:"ch4",topic:"مراحل الإنصات",text:"كم عدد مراحل عملية الإنصات وفق المقرر؟",opts:["4 مراحل","5 مراحل","6 مراحل","7 مراحل"],ans:2,exp:"ست مراحل: الاستماع - التفسير - الاستيعاب - التذكر - التقييم - الاستجابة."},
+{id:55,ch:"ch4",topic:"مراحل الإنصات",text:"ما الترتيب الصحيح لمراحل عملية الإنصات؟",opts:["التفسير←الاستماع←الاستيعاب←التذكر←التقييم←الاستجابة","الاستماع←التفسير←الاستيعاب←التذكر←التقييم←الاستجابة","الاستجابة←الاستماع←التفسير←التذكر←التقييم←الاستيعاب","التذكر←التفسير←الاستماع←الاستيعاب←التقييم←الاستجابة"],ans:1,exp:"الترتيب: الاستماع←التفسير←الاستيعاب←التذكر←التقييم←الاستجابة."},
+{id:56,ch:"ch4",topic:"مراحل الإنصات",text:"مرحلة 'الاستماع' في عملية الإنصات تعني:",opts:["تفسير الذبذبات إلى معانٍ","استقبال الكلمات أو الأصوات بحاسة السمع وتحويل الموجات إلى ذبذبات تنتقل عبر العصب السمعي إلى المخ","مقارنة المعاني بالمعلومات المخزنة","اتخاذ القرار بالاستجابة"],ans:1,exp:"الاستماع: استقبال الأصوات بحاسة السمع وتحويل الموجات الصوتية إلى ذبذبات تنتقل للمخ."},
+{id:57,ch:"ch4",topic:"مراحل الإنصات",text:"مرحلة 'التفسير' في عملية الإنصات تعني:",opts:["استقبال الأصوات بالأذن","تحويل الذبذبات إلى معانٍ وأفكار داخل المخ","تخزين المعاني في الذاكرة","إصدار الحكم على الرسالة"],ans:1,exp:"التفسير: تحويل الذبذبات الصوتية إلى معانٍ وأفكار، وتتم في المخ."},
+{id:58,ch:"ch4",topic:"مراحل الإنصات",text:"مرحلة 'الاستيعاب' في عملية الإنصات تتأثر بـ:",opts:["قوة الصوت فقط","الخبرات والمستوى الثقافي والحالة النفسية للمستقبل والمعلومات غير اللفظية المصاحبة","سرعة الكلام فقط","نبرة الصوت فقط"],ans:1,exp:"الاستيعاب يتأثر بـ: الخبرات السابقة - المستوى الثقافي - الحالة النفسية - المعلومات غير اللفظية المصاحبة."},
+{id:59,ch:"ch4",topic:"مراحل الإنصات",text:"مرحلة 'التذكر' في عملية الإنصات تعني:",opts:["تفسير الرسالة لأول مرة","مقارنة المعاني والإشارات بالمعلومات المخزنة سابقاً ثم إضافة المعنى لرصيد الذاكرة","اتخاذ القرار بالاستجابة","إصدار رد فعل للمرسل"],ans:1,exp:"التذكر: مقارنة المعاني بالمعلومات المخزنة مسبقاً ثم إضافة المعنى الجديد للذاكرة."},
+{id:60,ch:"ch4",topic:"مراحل الإنصات",text:"مرحلة 'التقييم' في عملية الإنصات تعني:",opts:["استقبال الأصوات","تحديد المعنى الحقيقي من وجهة نظر المستقبل والتي يتخذ على أساسها قرار رد الفعل المناسب","تخزين المعلومات","إرسال الاستجابة"],ans:1,exp:"التقييم: تحديد المعنى الحقيقي للرسالة من وجهة نظر المستقبل ليتمكن من اتخاذ القرار المناسب."},
+{id:61,ch:"ch4",topic:"مراحل الإنصات",text:"مرحلة 'الاستجابة' في عملية الإنصات هي:",opts:["بداية عملية الاستماع","المرحلة الأخيرة التي تظهر برد فعل لفظي أو غير لفظي وهي محصلة الاستيعاب والتذكر والتقييم","مرحلة تخزين المعلومات","مرحلة تفسير الذبذبات"],ans:1,exp:"الاستجابة: المرحلة الأخيرة، رد فعل لفظي أو غير لفظي، محصلة عمليات الاستيعاب والتذكر والتقييم."},
+{id:62,ch:"ch4",topic:"الوصايا العشر للإنصات",text:"الوصية الأولى للإنصات الجيد هي:",opts:["ابحث عن المعنى","حاول إراحة الطرف الآخر","توقف عن الكلام قليلاً","أظهر للطرف الآخر أنك ترغب في الاستماع"],ans:2,exp:"الوصية الأولى: توقف عن الكلام قليلاً - لأنك لا تستطيع الاستماع وأنت تتكلم."},
+{id:63,ch:"ch4",topic:"الوصايا العشر للإنصات",text:"الوصية العاشرة والأخيرة للإنصات الجيد (التي تعتمد عليها جميع الوصايا) هي:",opts:["اسأل في الوقت المناسب","احتفظ بهدوئك","توقف عن الكلام قليلاً","تقبّل الانتقادات"],ans:2,exp:"الوصية العاشرة: توقف عن الكلام قليلاً - لديك أذنان ولسان واحد - فاستمع أكثر مما تتكلم."},
+{id:64,ch:"ch4",topic:"الوصايا العشر للإنصات",text:"'احتفظ بهدوئك' كوصية للإنصات تعني:",opts:["إغلاق أعينك أثناء الاستماع","تجنب تصنيف المتحدث وإطلاق الأحكام القطعية وعدم الغضب والتركيز على المعاني لا الكلمات","مقاطعة المتحدث بانتظام","الانسحاب من الحوار"],ans:1,exp:"الاحتفاظ بالهدوء: تجنب التصنيف - عدم الغضب - التركيز على المعاني - الحفاظ على التركيز والاستيعاب."},
+{id:65,ch:"ch4",topic:"الوصايا العشر للإنصات",text:"'تقبّل الانتقادات والاعتراضات' كوصية للإنصات تعني:",opts:["الموافقة على كل شيء","إظهار الترحيب بالاعتراض أو النقد مع إنصات جيد وتحليل منطقي وعدم الانفعال","مقاطعة المنتقد فوراً","تجاهل الانتقادات كلياً"],ans:1,exp:"تقبّل الانتقادات: إظهار الترحيب - الإنصات الجيد - التحليل المنطقي - عدم الانفعال - عدم الجدال."},
+{id:66,ch:"ch4",topic:"الوصايا العشر للإنصات",text:"'اسأل في الوقت المناسب' كوصية للإنصات تعني:",opts:["تجنب طرح الأسئلة تماماً","طرح الأسئلة في الوقت المناسب لأنها تشجع المتحدث على الاسترسال وتدل على الاستيعاب","الإكثار من الأسئلة لإرباك المتحدث","طرح أسئلة مقاطعة"],ans:1,exp:"الأسئلة المناسبة: تشجع الاسترسال - دليل على الاستيعاب - تساعد على الحصول على معلومات أوضح."},
+{id:67,ch:"ch4",topic:"الوصايا العشر للإنصات",text:"'ضع نفسك مكان الطرف الآخر' كوصية للإنصات تعني:",opts:["الاتفاق مع كل ما يقوله","تصور أنك تتكلم بدلاً منه حتى تتعاطف معه وتتجنب سرعة التعجص في الأحكام","مقاطعته لمشاركته أفكاره","طرح أسئلة استفزازية"],ans:1,exp:"وضع النفس مكان الآخر: التصور بدلاً منه + التعاطف + تجنب الأحكام المتسرعة."},
+{id:68,ch:"ch4",topic:"الوصايا العشر للإنصات",text:"'لا تتشوش على عملية الإنصات' يعني:",opts:["الكتابة أثناء الاستماع مقبولة","عدم تشتيت التركيز بتفريغ الأوراق أو النقر بالأصابع أو الأصوات الخارجية","التحدث مع الآخرين أثناء الاستماع","رنّ الهاتف مقبول"],ans:1,exp:"تجنب التشويش: لا تفرّغ أوراقك - لا تنقر بأصابعك - أغلق الباب - قلل المشتتات."},
+{id:69,ch:"ch4",topic:"عوائق الإنصات الفعّال",text:"كم عدد عوائق الإنصات الفعّال المذكورة في المقرر؟",opts:["3","4","6","8"],ans:2,exp:"ستة عوائق: موانع جسمانية - الانشغال مقابل التركيز - الشعور بالملل - خفوت الصوت - الجو المحيط - أشياء في محتوى الكلام."},
+{id:70,ch:"ch4",topic:"بيئة الاستماع",text:"لتكوين بيئة مناسبة للاستماع يجب:",opts:["رفع صوت الموسيقى","تقليل أسباب الإزعاج وتقليل العوائق الملموسة وتجنب أسباب المقاطعة","السماح بالدخول والخروج بحرية","تشجيع المقاطعة"],ans:1,exp:"بيئة الاستماع: تقليل أسباب الإزعاج + تقليل العوائق الملموسة + تجنب أسباب المقاطعة."},
+{id:71,ch:"ch4",topic:"أساليب الاستماع النشط",text:"أساليب السلوك غير اللفظي أثناء الاستماع النشط تشمل:",opts:["النظر بعيداً وتحريك الرجلين","النظر إلى المتحدث وإظهار الاهتمام والتميل نحوه","تقليب العينين والجلوس بانفصال","التجهم والنقر بالأصابع"],ans:1,exp:"السلوك غير اللفظي الإيجابي: النظر للمتحدث - إظهار الاهتمام - الميل نحوه - هز الرأس - تعبيرات الوجه الإيجابية."},
+{id:72,ch:"ch4",topic:"دلائل الإنصات",text:"دلائل الإنصات الجيد التي يمارسها المستمع تشمل:",opts:["مقاطعة المتحدث وتغيير الموضوع","إعادة نص المتحدث أو أجزاء منه وتوجيه الأسئلة وتقديم استجابات عاطفية وإعادة الصياغة والتلخيص","الابتعاد بالنظر والتجهم","النقر بالأصابع وتحريك القدمين"],ans:1,exp:"دلائل الإنصات: إعادة نص المتحدث - توجيه الأسئلة - استجابات عاطفية - إعادة الصياغة - التلخيص العام."},
+{id:73,ch:"ch5",topic:"مهارة الحديث",text:"مهارة الحديث هي:",opts:["مهارة الكتابة بأسلوب مميز","إحدى أوجه الاتصال اللفظي تعتمد على رموز لغوية منطوقة لنقل الأفكار والمشاعر إلى الآخرين","مهارة الاستماع وفهم الآخرين","مهارة القراءة الجهرية"],ans:1,exp:"مهارة الحديث: وجه من أوجه الاتصال اللفظي يعتمد على رموز لغوية منطوقة لنقل الأفكار والمشاعر."},
+{id:74,ch:"ch5",topic:"التكنيكات الفعالة في التحدث",text:"التكنيكات الفعالة في التحدث تشمل:",opts:["التحدث بصوت منخفض جداً","التعبير الواضح واستخدام النماذج والأمثلة والانتباه لردود الجمهور والإجابة بفعالية","الإسراع في الكلام","تجنب النظر للجمهور"],ans:1,exp:"التكنيكات الفعالة: التعبير الواضح - النماذج والأمثلة - الانتباه لردود الجمهور - الإجابة الفعّالة على الأسئلة."},
+{id:75,ch:"ch5",topic:"نسب تأثير المتحدث",text:"وفق الدراسات، ما نسبة تأثير الكلمات في فعالية المتحدث؟",opts:["55%","38%","7%","25%"],ans:2,exp:"تأثير الكلمات: 7% فقط. نغمة الصوت: 38%. لغة الجسد: 55%."},
+{id:76,ch:"ch5",topic:"نسب تأثير المتحدث",text:"أكبر نسبة تأثير في فعالية المتحدث تعود لـ:",opts:["الكلمات المختارة","نبرة الصوت","لغة الجسد (وضع الجسم والإيماءات والمشاعر)","سرعة الكلام"],ans:2,exp:"لغة الجسد تمثل 55% من تأثير المتحدث - أكبر نسبة."},
+{id:77,ch:"ch5",topic:"نسب تأثير المتحدث",text:"ما نسبة تأثير نبرة الصوت في فعالية المتحدث؟",opts:["7%","38%","55%","20%"],ans:1,exp:"نبرة الصوت: 38% من تأثير المتحدث."},
+{id:78,ch:"ch5",topic:"السمات الشخصية للمتحدث",text:"السمات الشخصية للمتحدث الجيد تشمل:",opts:["الغضب والعدوانية","الموضوعية والصدق والوضوح والدقة والاتزان الانفعالي والمظهر","الصوت العالي والسرعة في الكلام","الإقناع بأي وسيلة"],ans:1,exp:"السمات الشخصية: الموضوعية - الصدق - الوضوح - الدقة - الاتزان الانفعالي - المظهر."},
+{id:79,ch:"ch5",topic:"السمات الشخصية للمتحدث",text:"'الموضوعية' كسمة للمتحدث الجيد تعني:",opts:["التحيز لرأيه الشخصي دائماً","قدرة المتحدث على السلوك وإصدار أحكام غير متحيزة والتحدث بلسان مصالح المستحقين لا المصالح الخاصة","رفع الصوت أمام الجمهور","الاعتذار الدائم للجمهور"],ans:1,exp:"الموضوعية: السلوك غير المتحيز - أحكام عادلة - التحدث بلسان المستحقين لا المصالح الشخصية."},
+{id:80,ch:"ch5",topic:"السمات الشخصية للمتحدث",text:"'الصدق' كسمة للمتحدث الجيد يعني:",opts:["قول ما يريد الجمهور سماعه","أن يعكس الحديث حقيقة مشاعر المتحدث وأفكاره وآرائه مع تطابق أحواله مع أفعاله وتصرفاته","تجنب الصراحة","الإفصاح عن كل الأسرار"],ans:1,exp:"الصدق: الحديث يعكس حقيقة المشاعر والأفكار + تطابق الأقوال مع الأفعال."},
+{id:81,ch:"ch5",topic:"السمات الشخصية للمتحدث",text:"'الوضوح' كسمة للمتحدث الجيد يعني:",opts:["استخدام المصطلحات المعقدة","القدرة على التعبير عن الأفكار بوضوح من خلال اللغة البسيطة والمادة المنظمة المتسلسلة منطقياً","الإطالة في الشرح","الغموض المتعمد"],ans:1,exp:"الوضوح: تعبير واضح + لغة بسيطة + مادة منظمة + تسلسل منطقي."},
+{id:82,ch:"ch5",topic:"السمات الشخصية للمتحدث",text:"'الدقة' كسمة للمتحدث الجيد تعني:",opts:["الإطالة والتفصيل الزائد","التأكد من أن الكلمات المستخدمة تؤدي المعنى المقصود بعناية","التحدث بسرعة","تجنب الأمثلة"],ans:1,exp:"الدقة: التأكد من أن الكلمات المختارة تؤدي المعنى المقصود بدقة وعناية."},
+{id:83,ch:"ch5",topic:"السمات الشخصية للمتحدث",text:"'الاتزان الانفعالي' للمتحدث الجيد يعني:",opts:["إظهار الغضب الشديد","إظهار الانفعال بالقدر المتناسب مع الموقف والتحكم في الانفعالات","إخفاء جميع المشاعر","المبالغة في التعبير الانفعالي"],ans:1,exp:"الاتزان الانفعالي: إظهار الانفعال المناسب للموقف + التحكم في الانفعالات."},
+{id:84,ch:"ch5",topic:"السمات الشخصية للمتحدث",text:"'المظهر' كسمة للمتحدث الجيد يشمل:",opts:["الملابس الفاخرة فقط","النظافة والأناقة والملبس المناسب للحالة والصحة النفسية والبدنية","التسريحة الغريبة","إهمال الملبس تماماً"],ans:1,exp:"المظهر: النظافة + الأناقة + الملبس المناسب + الصحة النفسية والبدنية."},
+{id:85,ch:"ch5",topic:"السمات الصوتية والاقناعية",text:"السمات الاقناعية للمتحدث الجيد تشمل القدرة على:",opts:["رفض النقد","التحليل والابتكار والعرض والتعبير والضبط الانفعالي وتقبّل النقد","الحفاظ على الغموض","الإطالة في الكلام"],ans:1,exp:"السمات الاقناعية: القدرة على التحليل والابتكار + العرض والتعبير + الضبط الانفعالي + تقبّل النقد."},
+{id:86,ch:"ch5",topic:"إرشادات التحدث",text:"من أهم إرشادات التواصل والحديث مع الآخرين:",opts:["استخدام الكلمات الصعبة لإظهار الثقافة","اختيار نغمة الصوت المناسبة وتنقية الحديث من المعاني التافهة وتجنب الكلمات الصعبة ومراعاة تعبيرات الوجه واليدين","رفع الصوت دائماً","تجنب النظر للمستمعين"],ans:1,exp:"إرشادات التحدث: نغمة مناسبة + تنقية الحديث + تجنب الكلمات الصعبة + مراعاة تعبيرات الوجه والجسم."},
+{id:87,ch:"ch5",topic:"الوصايا العشر للتحدث الجيد",text:"من وصايا فن التحدث الجيد 'كن على طبيعتك ولا تتصنع' تعني:",opts:["تقليد أسلوب متحدثين مشهورين","أن تكون أنت نفسك وتحافظ على طبيعتك وأسلوبك الخاص دون تصنع أو تكلف","الاستعراض أمام الجمهور","إخفاء شخصيتك الحقيقية"],ans:1,exp:"الأصالة في التحدث: كن نفسك + احتفظ بطبيعتك وأسلوبك + تجنب التصنع والتكلف."},
+{id:88,ch:"ch6",topic:"قواعد الكتابة الفعالة",text:"كم عدد القواعد العامة للكتابة الفعالة وفق المقرر؟",opts:["5","6","7","8"],ans:2,exp:"سبع قواعد: الاكتمال - الإيجاز - الدقة - الموضوعية - البساطة - المناسبة - التأكيد."},
+{id:89,ch:"ch6",topic:"قواعد الكتابة الفعالة",text:"'الاكتمال' كقاعدة للكتابة الفعالة يعني:",opts:["الإطالة والتكرار","أن تحتوي الرسالة على كل المعلومات أو الحقائق المطلوبة","الاختصار المفرط","الكتابة الجزئية"],ans:1,exp:"الاكتمال: الرسالة تحتوي على كل المعلومات والحقائق التي يحتاجها القارئ."},
+{id:90,ch:"ch6",topic:"قواعد الكتابة الفعالة",text:"'الإيجاز' كقاعدة للكتابة الفعالة يعني:",opts:["الإطالة في الشرح","قصر الطرق المؤدية إلى توصيل المعاني بأقل كلمات ممكنة","ترك المعلومات منقوصة","إضافة تفاصيل غير ضرورية"],ans:1,exp:"الإيجاز: توصيل المحتوى بأقل كلمات ممكنة مع الحفاظ على المعنى الكامل."},
+{id:91,ch:"ch6",topic:"قواعد الكتابة الفعالة",text:"'الدقة' كقاعدة للكتابة الفعالة تعني:",opts:["الإطالة في صياغة النص","التحقق من صحة المعلومات وصواب الصياغة واللغة","التقريب والتخمين","إهمال المراجعة"],ans:1,exp:"الدقة: التحقق من صحة المعلومات + صواب الصياغة + التدقيق اللغوي والمعلوماتي."},
+{id:92,ch:"ch6",topic:"قواعد الكتابة الفعالة",text:"'الموضوعية' في الكتابة الفعالة تعني:",opts:["التركيز على الرأي الشخصي","فصل الرأي عن الحقيقة وتحقيق النزاهة والتوازن بإعطاء الأطراف المختلفة فرصاً متكافئة","الكتابة بأسلوب عاطفي","التحيز لطرف واحد"],ans:1,exp:"الموضوعية: فصل الرأي عن الحقيقة + النزاهة والتوازن + فرص متكافئة للأطراف المختلفة."},
+{id:93,ch:"ch6",topic:"قواعد الكتابة الفعالة",text:"'البساطة' كقاعدة للكتابة الفعالة تعني:",opts:["الكتابة السطحية","التحرير الذي يعرض الأحداث والأفكار بطريقة مفهومة وسهلة التتبع","استخدام مصطلحات معقدة","الاختصار المبالغ فيه"],ans:1,exp:"البساطة: عرض الأحداث بطريقة مفهومة وسهلة التتبع - الكتابة المبسطة هي أحسن الكتابات."},
+{id:94,ch:"ch6",topic:"قواعد الكتابة الفعالة",text:"'المناسبة' كقاعدة للكتابة الفعالة تعني:",opts:["الكتابة لأنفسنا","أننا نكتب لقارئ محدد توافق الكتابة اهتماماته وما ينفعه","الكتابة للعموم دون تخصيص","الكتابة بلغة رسمية في جميع السياقات"],ans:1,exp:"المناسبة: الكتابة لقارئ محدد + موافقة اهتماماته + الكتابة لما ينفعه ويتفاعل معه."},
+{id:95,ch:"ch6",topic:"قواعد الكتابة الفعالة",text:"'التأكيد' كقاعدة للكتابة الفعالة يعني:",opts:["التكرار المبالغ فيه","التأكيد على معانٍ محددة ذات دلالة وإبرازها في النص","تجنب التأكيد تماماً","الإطالة في المقدمة"],ans:1,exp:"التأكيد: إبراز المعاني الجوهرية ذات الدلالة في النص والتركيز عليها."},
+{id:96,ch:"ch6",topic:"قواعد الكتابة الفعالة",text:"الكتابة التي تحتوي كل المعلومات لكنها مطوّلة بتفاصيل غير ضرورية تخالف قاعدة:",opts:["الاكتمال","الإيجاز","الدقة","المناسبة"],ans:1,exp:"الإطالة بتفاصيل غير ضرورية تخالف قاعدة الإيجاز التي تشترط توصيل المحتوى بأقل كلمات."},
+{id:97,ch:"ch6",topic:"التخطيط للكتابة",text:"التخطيط للكتابة المؤثرة يشمل:",opts:["البدء بالكتابة فوراً","تحديد الأهداف والأولويات ودراسة الجمهور واختيار فكرة الموضوع وجمع المادة اللازمة","تجنب البحث","الكتابة دون مراجعة"],ans:1,exp:"التخطيط: تحديد الأهداف والأولويات + دراسة الجمهور + اختيار الفكرة + جمع المادة."},
+{id:98,ch:"ch6",topic:"بنية الكتابة",text:"بنية البحث أو التقرير أو المقال تتألف من:",opts:["جزء واحد فقط","جزأين: مقدمة وخاتمة","ثلاثة عناصر: المقدمة ومتن الموضوع والخاتمة","أربعة أجزاء"],ans:2,exp:"بنية الكتابة الأكاديمية: المقدمة + متن الموضوع + الخاتمة."},
+{id:99,ch:"ch6",topic:"بنية الكتابة - المقدمة",text:"المقدمة في البحث أو المقال يجب أن تتضمن:",opts:["النتائج والتوصيات فقط","خلفية عن الموضوع وفكرته الرئيسية والنقاط الأساسية والمنهج المتبع","ملخص الخاتمة فقط","الأمثلة والتطبيقات فقط"],ans:1,exp:"المقدمة: خلفية الموضوع + الفكرة الرئيسية + النقاط الأساسية + المنهج المتبع."},
+{id:100,ch:"ch6",topic:"بنية الكتابة - المتن",text:"متن الموضوع في البحث يجب أن يتسم بـ:",opts:["خلط الأفكار دون ترتيب","عرض النقاط الأساسية مع الأدلة والبراهين في فقرات مترابطة منطقياً وواضحة","إهمال الأمثلة والأدلة","الإطالة في التفاصيل حتى يعجز القارئ"],ans:1,exp:"متن الموضوع: نقاط أساسية + أدلة وبراهين + فقرات مترابطة منطقياً + وضوح يساعد القارئ."},
+{id:101,ch:"ch7",topic:"مهارة العرض والتقديم",text:"الأسئلة المهمة قبل تقديم أي عرض تشمل:",opts:["ما اسم المكان وعدد الكراسي؟","من هم الجمهور وما خلفياتهم وما الذي أريد أن يعرفوه وأن يفعلوه وأن يشعروا به؟","ما هو الراتب المدفوع مقابل العرض؟","هل يوجد ميكروفون في القاعة؟"],ans:1,exp:"أسئلة ما قبل العرض: من هم الجمهور؟ - ما خلفياتهم؟ - ماذا أريد أن يعرفوا/يفعلوا/يشعروا؟ - ما الوقت المتاح؟"},
+{id:102,ch:"ch7",topic:"مهارة العرض والتقديم",text:"عناصر العرض التقديمي المتكامل تشمل:",opts:["هدف غامض وخاتمة سريعة","هدف واضح وافتتاحية متميزة ومتن سهل المتابعة وسرد الأمثلة وخاتمة رائعة وفواصل وجمل قصيرة وزي لائق وتواصل بالعين","كلمات معقدة وجمل طويلة","التحدث عن الذات فقط"],ans:1,exp:"عناصر العرض المتكامل: هدف واضح + افتتاحية متميزة + متن سهل + أمثلة وقصص + خاتمة رائعة + فواصل + جمل قصيرة + زي لائق + تواصل بالعين."},
+{id:103,ch:"ch7",topic:"مهارة العرض والتقديم",text:"الجمل المستخدمة في العرض التقديمي الجيد يجب أن تكون:",opts:["أطول من 50 كلمة","معقدة تثبت الثقافة","قصيرة وكلمات سهلة (20 كلمة أو أقل)","لا يوجد شرط محدد"],ans:2,exp:"الجمل في العرض الجيد: قصيرة + كلمات سهلة + 20 كلمة أو أقل في الجملة."},
+{id:104,ch:"ch7",topic:"مهارة العرض والتقديم",text:"مراحل عملية الاتصال من خلال العرض هي:",opts:["البدء والنهاية فقط","قبل العرض (التحضير) وأثناء العرض (متابعة الحاضرين والمحتوى) وبعد العرض (الأسئلة والتحية والانصراف)","أثناء العرض فقط","قبل وبعد العرض فقط"],ans:1,exp:"مراحل العرض الثلاث: قبله (تحضير) + أثناءه (مقدمة، محتوى، خاتمة، متابعة) + بعده (أسئلة، تحية، انصراف)."},
+{id:105,ch:"ch7",topic:"مهارة العرض والتقديم",text:"'التواصل المستمر بالعين' أثناء العرض يهدف إلى:",opts:["إرهاق الجمهور","بناء الثقة والتواصل الحقيقي مع الجمهور وإظهار الاهتمام بهم","تجنب النظر للشاشة","إثبات قدرة المقدِّم"],ans:1,exp:"التواصل بالعين: بناء الثقة + التواصل الحقيقي + إظهار الاهتمام بالجمهور."},
+{id:106,ch:"ch7",topic:"مهارة العرض والتقديم",text:"'سرد الأمثلة والقصص' في العرض التقديمي يساهم في:",opts:["إطالة العرض دون فائدة","توضيح الأفكار وربطها بالواقع وتسهيل فهم الجمهور واستيعابه","إرباك الجمهور","التشتيت عن الموضوع"],ans:1,exp:"الأمثلة والقصص: توضيح الأفكار + ربطها بالواقع + تسهيل الفهم + زيادة تفاعل الجمهور."},
+{id:107,ch:"ch7",topic:"مهارة العرض والتقديم",text:"'فقرة الأسئلة والأجوبة' في العرض تأتي:",opts:["قبل العرض","في منتصف العرض","بعد انتهاء العرض (مرحلة ما بعد العرض)","في بداية العرض فقط"],ans:2,exp:"فقرة الأسئلة والأجوبة تأتي في مرحلة ما بعد العرض."},
+{id:108,ch:"ch7",topic:"مهارة العرض والتقديم",text:"الزي اللائق في العرض التقديمي يعدّ:",opts:["عاملاً ثانوياً لا أهمية له","جزءاً من المظهر العام الذي يؤثر على انطباع الجمهور وثقتهم بالمقدِّم","مسؤولية المنظم لا المقدِّم","عاملاً يضعف التركيز على المحتوى"],ans:1,exp:"الزي اللائق: جزء من المظهر العام يؤثر على الانطباع الأول للجمهور وثقتهم بالمقدِّم."},
+{id:109,ch:"ch_app",topic:"تطبيق: مسائل بيئة العمل",text:"في 'مسألة التقدم لعمل' يعدّ التواصل مهماً لأنه:",opts:["يقلل من متطلبات التوظيف","يولّد المعرفة لدى صاحب العمل بمؤهلاتك ويغير سلوكه نحو قرار القبول ويزيد الطلب على خدماتك","يعفيك من المقابلة الشخصية","يضمن الحصول على الوظيفة دائماً"],ans:1,exp:"في التقدم لعمل: التواصل يولّد المعرفة بمؤهلاتك - يغير سلوك صاحب العمل - يزيد الطلب على خدماتك."},
+{id:110,ch:"ch_app",topic:"تطبيق: مسائل بيئة العمل",text:"في 'مسألة إقناع الزبون' يهدف التواصل إلى:",opts:["إجبار الزبون على الشراء","تغيير سلوك الزبون وإقناعه باتخاذ قرار الشراء أو الاستفادة من الخدمة طوعاً","إخافة الزبون من المنافسين","رفض احتياجات الزبون"],ans:1,exp:"إقناع الزبون: تغيير سلوكه طوعياً نحو الشراء أو الاستفادة من الخدمة."},
+{id:111,ch:"ch_app",topic:"تطبيق: مسائل بيئة العمل",text:"الشخص يعطي محاضرة لطلاب غير راضين عن القاعة والجو، ما نوع معوّق التواصل الأبرز؟",opts:["معوق المرسل","معوق الرسالة","معوق البيئة","معوق الوسيلة"],ans:2,exp:"عدم رضا الطلاب عن القاعة والجو = معوق البيئة."},
+{id:112,ch:"ch_app",topic:"تطبيق: مسائل بيئة العمل",text:"مدير يتحدث بالعربية مع موظف أجنبي لا يفهمها، ما نوع المعوّق؟",opts:["معوق المرسل","معوق المستقبل (لا يملك المفاتيح اللغوية للرسالة)","معوق البيئة","معوق الوسيلة"],ans:1,exp:"عدم فهم الموظف للغة = معوق المستقبل (لا يملك المفاتيح اللغوية اللازمة)."},
+{id:113,ch:"ch_app",topic:"أسئلة تكاملية متقدمة",text:"أجمع العبارات الدالة على الإنصات الجيد وفق المقرر:",opts:["لديك أذنان ولسان واحد فاستمع أكثر مما تتكلم","تكلم دائماً لتثبت نفسك","الاستماع مضيعة للوقت","الكلام فضة والصمت خسارة"],ans:0,exp:"'لديك أذنان ولسان واحد' - مقولة تعبر عن جوهر مهارة الاستماع."},
+{id:114,ch:"ch_app",topic:"أسئلة تكاملية متقدمة",text:"أيٌّ من الحالات يمثل تواصلاً فعّالاً كاملاً؟",opts:["إرسال بريد إلكتروني لجدة في القرية لا تستخدم الإنترنت","تقديم عرض واضح الهدف للجمهور المناسب بالوسيلة المناسبة في الوقت والمكان المناسبين","إرسال رسالة طويلة معقدة للطلاب","الحديث بصوت مرتفع دون مراعاة الجمهور"],ans:1,exp:"التواصل الفعّال الكامل: هدف واضح + جمهور مناسب + وسيلة مناسبة + وقت مناسب + مكان مناسب."},
+{id:115,ch:"ch_app",topic:"أسئلة تكاملية متقدمة",text:"المتحدث يملك معلومات ممتازة لكن لغة جسده سلبية وصوته ضعيف، فإن فعاليته ستكون:",opts:["ممتازة لأن المحتوى هو الأساس","ضعيفة لأن 93% من تأثير المتحدث للصوت ولغة الجسد (38%+55%) وليس الكلمات (7% فقط)","لا فرق طالما المحتوى جيد","ممتازة إذا استعان بشرائح تقديمية"],ans:1,exp:"93% من تأثير المتحدث: 38% صوت + 55% لغة الجسد. الكلمات 7% فقط."},
+{id:116,ch:"ch_app",topic:"أسئلة تكاملية متقدمة",text:"المنصت الفعّال يتسم بـ:",opts:["مقاطعة باستمرار لإثبات وجهة نظره","منح الطرف الآخر الفرصة للتعبير والتركيز والتعاطف وعدم إصدار أحكام مسبقة","الاستعجال في الاستنتاج قبل انتهاء الحديث","إهمال ردود الفعل غير اللفظية"],ans:1,exp:"المنصت الفعّال: منح الفرصة للتعبير + التركيز + التعاطف + عدم الأحكام المسبقة."},
+{id:117,ch:"ch_app",topic:"أسئلة تكاملية متقدمة",text:"العلاقة بين الاستماع والإقناع هي:",opts:["لا علاقة بينهما","الاستماع الجيد يساعد في الإقناع لأنه يتيح للطرف الآخر التعبير مما يبني الثقة","الاستماع يضعف الإقناع","الإقناع لا يحتاج للاستماع"],ans:1,exp:"الاستماع يساعد في الإقناع: يعطي الطرف الآخر فرصة التعبير + يبني الثقة والاحترام + يكشف الاحتياجات."},
+{id:118,ch:"ch_app",topic:"أسئلة تكاملية متقدمة",text:"وفق المقرر، في عملية 'مسألة مخاطبة جامعة' يجب التركيز على أي مقوّم من مقومات نجاح التواصل أولاً؟",opts:["توافر البيئة الملائمة","تحديد هدف التواصل بوضوح","تقييم أثر التواصل","توافر فرصة للتفاعل"],ans:1,exp:"أي تواصل يبدأ بتحديد الهدف بوضوح - هو المقوّم الأول والأساسي."},
+{id:119,ch:"ch_app",topic:"أسئلة تكاملية متقدمة",text:"الاستماع هو الأكثر ممارسة والأقل تعليماً لأن:",opts:["الناس يكرهون تعلمه","يُمارس يومياً لساعات طويلة لكن المناهج الدراسية لا تُخصص له اهتماماً كافياً","التعليم يركز عليه أكثر من الكلام","الكتابة أهم منه في التعليم"],ans:1,exp:"الاستماع: يُمارس أكثر من غيره يومياً لكنه الأقل تعليماً وتدريباً في المناهج الدراسية."},
+{id:120,ch:"ch_app",topic:"أسئلة تكاملية متقدمة",text:"'إذا كان الكلام من فضة فالسكوت من ذهب' يرتبط بوصية الإنصات:",opts:["الوصية الثالثة","الوصية السادسة","الوصية العاشرة: توقف عن الكلام","الوصية الأولى"],ans:2,exp:"'السكوت ذهب' يرتبط بالوصية العاشرة: توقف عن الكلام - الأساس الذي تقوم عليه جميع وصايا الإنصات."},
+{id:121,ch:"ch1",topic:"أهمية التواصل",text:"'يحافظ على الاستمرارية' كأهمية للتواصل تعني:",opts:["الاستمرار في استخدام التكنولوجيا","ضمان بقاء العلاقات والمؤسسات وديمومتها من خلال التواصل المستمر","الاستمرار في دفع الأجور","الحفاظ على البيانات الرقمية"],ans:1,exp:"التواصل يحافظ على الاستمرارية: يضمن بقاء العلاقات والمؤسسات وديمومتها."},
+{id:122,ch:"ch2",topic:"مقومات نجاح التواصل",text:"'توافر فرصة للتفاعل' كمقوّم لنجاح التواصل يعني:",opts:["أن يتحدث شخص واحد فقط","إتاحة المجال لجميع أطراف التواصل للتعبير والمشاركة والاستجابة","تجاهل ردود فعل المستقبل","المحافظة على الصمت"],ans:1,exp:"توافر فرصة للتفاعل: إتاحة المجال لجميع الأطراف للتعبير والمشاركة والاستجابة."},
+{id:123,ch:"ch2",topic:"التواصل الفعال",text:"'هل نحن في حاجة لمهارات التواصل؟' الإجابة بنعم تكون عندما:",opts:["يكون الجمهور صغيراً","توجد مشاكل مع المستويات الإدارية ولا يتفاعل المجتمع معنا ولا يعرف الناس ما نقوم به","تكون الرسالة قصيرة","تكون البيئة هادئة"],ans:1,exp:"الحاجة لمهارات التواصل تظهر عند: مشاكل مع المستويات الإدارية - عدم تفاعل المجتمع - عدم معرفة الناس بما نقوم به."},
+{id:124,ch:"ch3",topic:"معوقات التواصل - عامة",text:"كيف يمكن التغلب على معوقات التواصل البيئية؟",opts:["تجاهل البيئة والتركيز على الرسالة","مراعاة المناخ والبيئة الاجتماعية وتنسيق الرسالة وأسلوب التواصل معها","رفع صوت المتحدث","استخدام وسائل تقنية أكثر"],ans:1,exp:"التغلب على معوقات البيئة: مراعاة المناخ الاجتماعي + تنسيق أسلوب التواصل مع البيئة السائدة."},
+{id:125,ch:"ch4",topic:"مراحل الإنصات",text:"الإنصات يختلف عن الاستماع العادي بأنه:",opts:["يعتمد على حاسة السمع فقط","عملية تفاعلية متعددة المراحل من الاستقبال إلى الاستجابة مروراً بالتفسير والاستيعاب والتذكر والتقييم","يكتفي بسماع الكلمات","يركز على الجانب اللغوي فقط"],ans:1,exp:"الإنصات أشمل من الاستماع: عملية متعددة المراحل من الاستقبال حتى الاستجابة."},
+{id:126,ch:"ch4",topic:"الوصايا العشر للإنصات",text:"'أظهر للطرف الآخر أنك ترغب في الاستماع إليه' كوصية تعني:",opts:["مقاطعته باستمرار","استخدام لغة الجسم وتعبيرات الوجه للإيحاء بأنك مهتم وتفرّغ له تماماً","الاتفاق مع كل ما يقوله","سرد قصص موازية"],ans:1,exp:"إظهار الرغبة في الاستماع: لغة الجسم الإيجابية + تعبيرات الوجه + التفرغ التام للطرف الآخر."},
+{id:127,ch:"ch5",topic:"السمات الصوتية والاقناعية",text:"السمات الصوتية للمتحدث الجيد تتعلق بـ:",opts:["لون الصوت فقط","طريقة النطق الصحيحة ووضوح الصوت والسرعة الملائمة واستخدام الوقفات","قوة الصوت فقط","اللهجة المحلية"],ans:1,exp:"السمات الصوتية: طريقة النطق الصحيحة + وضوح الصوت + السرعة الملائمة + استخدام الوقفات المناسبة."},
+{id:128,ch:"ch6",topic:"بنية الكتابة - الخاتمة",text:"الخاتمة الجيدة في البحث يجب أن:",opts:["تقدّم معلومات جديدة لم تذكر في المتن","تلخّص الموضوع وتعيد صياغته بشكل واضح مرتبطاً بالأدلة والحجج الواردة في المتن","تتجاهل ما ورد في المتن","تكون طويلة جداً"],ans:1,exp:"الخاتمة: ملخص مفيد + إعادة صياغة واضحة + ربط بالأدلة والحجج الواردة في المتن."},
+{id:129,ch:"ch7",topic:"مهارة العرض والتقديم",text:"'الافتتاحية المتميزة' في العرض التقديمي تهدف إلى:",opts:["إنهاء العرض بسرعة","شد انتباه الجمهور وتحفيزه على المتابعة منذ البداية","تعريف المقدِّم بنفسه فقط","توزيع المطبوعات"],ans:1,exp:"الافتتاحية المتميزة: شد انتباه الجمهور وتحفيزه على المتابعة منذ اللحظة الأولى."},
+{id:130,ch:"ch7",topic:"مهارة العرض والتقديم",text:"'استخدام الفواصل ونقاط التحول' في العرض التقديمي يعني:",opts:["وقفات صمت طويلة","عبارات انتقالية تساعد الجمهور على متابعة الانتقال السلس من نقطة لأخرى","إنهاء العرض المبكر","تغيير الموضوع فجأة"],ans:1,exp:"الفواصل: عبارات انتقالية تساعد الجمهور على متابعة الانتقال السلس بين النقاط."},
+{id:131,ch:"ch_app",topic:"أسئلة تكاملية متقدمة",text:"في 'مسألة عرض منتجات الشركة' تكون أهمية التواصل في:",opts:["تقليل تكاليف الشركة","زيادة الطلب على خدمات الشركة والحفاظ على استمراريتها في السوق","إعفاء الشركة من المنافسة","تثبيط قرارات الشراء"],ans:1,exp:"عرض خدمات الشركة: التواصل يزيد الطلب على الخدمات + يحافظ على الاستمرارية في السوق."},
+{id:132,ch:"ch4",topic:"أهمية الاستماع والإنصات",text:"لماذا نحتاج لتعلم مهارات الاستماع الجيد؟",opts:["لأن الاستماع مهارة سهلة يمتلكها الجميع","لأن المستمع يفهم 50% فقط مما سمعه وينخفض لـ 25% خلال 48 ساعة مما يستوجب تطوير هذه المهارة","لأن الاستماع لا يتطلب تركيزاً","لأن جميع الناس يستمعون بكفاءة"],ans:1,exp:"الحاجة لتعلم مهارات الاستماع: فهم 50% فقط + انخفاض لـ 25% بعد 48 ساعة = الحاجة الماسة للتطوير."},
+{id:133,ch:"ch2",topic:"مبادئ التواصل الفعال",text:"أيٌّ من المبادئ الستة يتعلق بالجمهور المستهدف؟",opts:["لماذا؟","ماذا؟","من؟","أين؟"],ans:2,exp:"مبدأ 'من؟' هو المتعلق بتحديد الجمهور المستهدف ومعرفة خصائصه واحتياجاته."},
+{id:134,ch:"ch5",topic:"نسب تأثير المتحدث",text:"هل يتوقف تأثير المتحدث على فعالية الكلمات التي يختارها فقط؟",opts:["نعم الكلمات هي الأساس","لا الكلمات 7% فقط والباقي للصوت ولغة الجسد","نعم الكلمات 55%","نعم الكلمات 38%"],ans:1,exp:"لا: الكلمات 7% فقط. الباقي: 38% نغمة الصوت + 55% لغة الجسد."},
+{id:135,ch:"ch3",topic:"معوقات التواصل - عامة",text:"أيٌّ من الآتي يعدّ معوقاً للتواصل المتعلق بالرسالة تحديداً؟",opts:["مزاج المرسل السيئ","الرسالة ذات الحجم الزائد الذي يصعّب فهمها","عدم مناسبة وقت التواصل","مزاج المستقبل السيئ"],ans:1,exp:"الرسالة ذات الحجم الزائد = معوق الرسالة (عدم ملاءمة الحجم)."},
+{id:136,ch:"ch4",topic:"الوصايا العشر للإنصات",text:"'حاول أن تريح الطرف الآخر' كوصية للإنصات تعني:",opts:["إجباره على الكلام","منحه الفرصة ليتكلم وإشعاره بالراحة للتعبير عما يريد قوله","مقاطعته بانتظام","إنهاء الحوار بسرعة"],ans:1,exp:"إراحة الطرف الآخر: منحه الفرصة للتكلم + إشعاره بالراحة + تشجيعه على التعبير."},
+{id:137,ch:"ch4",topic:"الوصايا العشر للإنصات",text:"'أنصت جيداً لكي تفهم الموقف وليس لمجرد الاستماع' تعني:",opts:["سماع الكلمات فقط دون التحليل","الاستماع الهادف لفهم المحتوى والمشاعر والمواقف واتخاذ القرار المناسب","مقاطعة المتحدث بمجرد الفهم","إنهاء الحوار عند الفهم"],ans:1,exp:"الإنصات الهادف: الاستماع لفهم المحتوى والمشاعر والمواقف لا لمجرد سماع الكلمات."},
+{id:138,ch:"ch5",topic:"إرشادات التحدث",text:"إرشادات التواصل والحديث مع الآخرين تتضمن 'تنقية الحديث من المعاني التافهة والفارغة' وهذا يعني:",opts:["حذف المعلومات الجوهرية","الاقتصار على المعاني الجوهرية المفيدة والتركيز على المضمون وجوهره","الإطالة في الشرح","إضافة تفاصيل غير ضرورية"],ans:1,exp:"تنقية الحديث: الاقتصار على المعاني المفيدة + التركيز على المضمون وجوهره."},
+{id:139,ch:"ch6",topic:"قواعد الكتابة الفعالة",text:"أيٌّ مما يلي يخالف قواعد الكتابة الفعالة؟",opts:["كتابة واضحة وبسيطة","حذف المعلومات الأساسية لاختصار الوقت","مراعاة اهتمامات القارئ","إعطاء الأطراف فرصاً متكافئة"],ans:1,exp:"حذف المعلومات الأساسية يخالف قاعدة الاكتمال التي تشترط احتواء الرسالة على كل المعلومات."},
+{id:140,ch:"ch7",topic:"مهارة العرض والتقديم",text:"مؤشرات نجاح العرض التقديمي تشمل:",opts:["انسحاب الجمهور من القاعة","تفاعل الجمهور وطرح الأسئلة وتحقيق أهداف العرض وإيصال الرسالة المطلوبة","إنهاء العرض بسرعة","التحدث بأكبر قدر من الكلمات"],ans:1,exp:"مؤشرات نجاح العرض: تفاعل الجمهور + طرح الأسئلة + تحقيق الأهداف + إيصال الرسالة."},
+{id:141,ch:"ch1",topic:"عناصر التواصل",text:"من خلال مخطط عناصر التواصل، ما الذي يعيد الدورة من جديد؟",opts:["الرسالة","رجع الصدى الذي يتحول إلى رسالة جديدة","الوسيلة","البيئة"],ans:1,exp:"رجع الصدى يتحول إلى رسالة جديدة من المستقبل (الذي أصبح مرسلاً) مما يعيد دورة التواصل."},
+{id:142,ch:"ch2",topic:"التواصل الفعال",text:"أيٌّ مما يلي يصف الحاجة لمهارات التواصل في بيئة العمل؟",opts:["لا توجد حاجة لها","ضرورة عندما يوجد مشاكل مع المستويات الإدارية والناس لا يتفاعلون معنا","مهمة في وقت الأزمات فقط","مطلوبة للمديرين فقط"],ans:1,exp:"مهارات التواصل ضرورية دائماً وتتجلى أهميتها عند: مشاكل مع الإدارة - عدم تفاعل الناس - عدم المعرفة بأعمالنا."},
+{id:143,ch:"ch3",topic:"معوقات التواصل - المستقبل",text:"كيف تؤثر معوقات المستقبل على عملية التواصل؟",opts:["تحسّن استقبال الرسالة","تؤثر سلباً على حسن استقباله للرسالة وفهمها ومن ثم الاستجابة لها","تسرّع فهم الرسالة","لا تؤثر على التواصل"],ans:1,exp:"معوقات المستقبل تؤثر سلباً على: استقبال الرسالة + فهمها + الاستجابة لها."},
+{id:144,ch:"ch4",topic:"إحصاءات الاستماع",text:"وفق إحصاءات الباحثين عن المهارات اللغوية، الاستماع يصنّف بأنه:",opts:["الأكثر ممارسة والأكثر تعليماً","الأكثر ممارسة والأقل تعليماً","الأقل ممارسة والأكثر تعليماً","الأقل ممارسة والأقل تعليماً"],ans:1,exp:"الاستماع: الأكثر ممارسة يومياً + الأقل تعليماً وتدريباً في المناهج."},
+{id:145,ch:"ch5",topic:"السمات الشخصية للمتحدث",text:"'المظهر' للمتحدث الجيد يعكس:",opts:["الثروة المادية","مدى رؤية المتحدث لنفسه ويشمل النظافة والأناقة والملبس المناسب والصحة النفسية والبدنية","شهرة المتحدث","السلطة والمنصب"],ans:1,exp:"المظهر يعكس رؤية المتحدث لنفسه: نظافة + أناقة + ملبس مناسب + صحة نفسية وبدنية."},
+{id:146,ch:"ch6",topic:"التخطيط للكتابة",text:"دراسة الجمهور في التخطيط للكتابة المؤثرة تعني:",opts:["كتابة ما يناسب الكاتب نفسه","معرفة القارئ المستهدف وخصائصه واهتماماته لتكييف الكتابة وفق احتياجاته","كتابة نص موحد للجميع","إهمال احتياجات القارئ"],ans:1,exp:"دراسة الجمهور: معرفة القارئ المستهدف + خصائصه + اهتماماته + تكييف الكتابة وفق احتياجاته."},
+{id:147,ch:"ch7",topic:"مهارة العرض والتقديم",text:"'الإحساس بالموضوع' كعنصر في العرض المتكامل يعني:",opts:["حفظ النص كلمة كلمة","أن يكون المقدِّم متحمساً ومتفاعلاً مع موضوعه مما ينعكس إيجاباً على الجمهور","إلقاء الموضوع ببرود","قراءة الشرائح حرفياً"],ans:1,exp:"الإحساس بالموضوع: التحمس والتفاعل ينعكسان إيجاباً على الجمهور ويزيدان من تأثير العرض."},
+{id:148,ch:"ch_app",topic:"أسئلة تكاملية متقدمة",text:"في 'مسألة التعريف بالذات في العمل' أي نوع تواصل مطلوب أساساً؟",opts:["تواصل كتابي فقط","تواصل لفظي منطوق مصحوب بتواصل غير لفظي إيجابي ومظهر لائق","تواصل عبر وسائل التواصل الاجتماعي","تواصل مكتوب رسمي فقط"],ans:1,exp:"التعريف بالذات: تواصل لفظي منطوق + لغة جسد إيجابية + مظهر لائق."},
+{id:149,ch:"ch_app",topic:"أسئلة تكاملية متقدمة",text:"في 'مسألة اجتماع مجلس الإدارة' أبرز ما يجب مراعاته:",opts:["الاجتماعات لا تحتاج إعداداً","المناخ العام الرسمي للاجتماع يحدد أسلوب التواصل ومضمون الرسائل والسلوك المناسب","الوسيلة غير مهمة","رجع الصدى غير مطلوب"],ans:1,exp:"اجتماع مجلس الإدارة: المناخ الرسمي يحدد أسلوب التواصل + مضمون الرسائل + السلوك المناسب."},
+{id:150,ch:"ch_app",topic:"أسئلة تكاملية متقدمة",text:"ما الفرق الجوهري بين الاستماع والإنصات؟",opts:["لا فرق بينهما","الاستماع استقبال الأصوات بالأذن بينما الإنصات عملية متكاملة تشمل التفسير والاستيعاب والتذكر والتقييم والاستجابة","الإنصات أقل أهمية من الاستماع","الاستماع يشمل الإنصات وأكثر"],ans:1,exp:"الاستماع: استقبال الصوت بالأذن فقط. الإنصات: عملية متكاملة تشمل 6 مراحل من الاستقبال حتى الاستجابة."}
+];
+
+const COVERAGE_DATA=[
+  {topic:"مفهوم التواصل وتعريفه",ch:"ch1",imp:"High"},
+  {topic:"عناصر التواصل الأربعة",ch:"ch1",imp:"High"},
+  {topic:"أهمية التواصل",ch:"ch1",imp:"High"},
+  {topic:"أشكال التواصل الخمسة",ch:"ch1",imp:"High"},
+  {topic:"مقومات نجاح التواصل",ch:"ch2",imp:"High"},
+  {topic:"المشكلة الشائعة في التواصل",ch:"ch2",imp:"High"},
+  {topic:"مبادئ التواصل الفعال (6 مبادئ)",ch:"ch2",imp:"High"},
+  {topic:"التواصل الفعال وعوامله الخمسة",ch:"ch2",imp:"High"},
+  {topic:"تقييم أثر التواصل وبيئته",ch:"ch2",imp:"Medium"},
+  {topic:"معوقات التواصل - المرسل",ch:"ch3",imp:"High"},
+  {topic:"معوقات التواصل - الرسالة",ch:"ch3",imp:"High"},
+  {topic:"معوقات التواصل - الوسيلة",ch:"ch3",imp:"High"},
+  {topic:"معوقات التواصل - المستقبل",ch:"ch3",imp:"High"},
+  {topic:"معوقات التواصل - البيئة",ch:"ch3",imp:"High"},
+  {topic:"أهمية الاستماع وإحصاءاته",ch:"ch4",imp:"High"},
+  {topic:"مراحل الإنصات الست",ch:"ch4",imp:"High"},
+  {topic:"الوصايا العشر للإنصات الجيد",ch:"ch4",imp:"High"},
+  {topic:"عوائق الإنصات وبيئته",ch:"ch4",imp:"Medium"},
+  {topic:"أساليب الاستماع النشط ودلائله",ch:"ch4",imp:"Medium"},
+  {topic:"مهارة الحديث والتكنيكات",ch:"ch5",imp:"High"},
+  {topic:"نسب تأثير المتحدث (7%/38%/55%)",ch:"ch5",imp:"High"},
+  {topic:"السمات الشخصية للمتحدث الجيد",ch:"ch5",imp:"High"},
+  {topic:"السمات الصوتية والاقناعية للمتحدث",ch:"ch5",imp:"High"},
+  {topic:"إرشادات التحدث مع الآخرين",ch:"ch5",imp:"Medium"},
+  {topic:"قواعد الكتابة الفعالة السبع",ch:"ch6",imp:"High"},
+  {topic:"التخطيط للكتابة المؤثرة",ch:"ch6",imp:"Medium"},
+  {topic:"بنية الكتابة (مقدمة/متن/خاتمة)",ch:"ch6",imp:"High"},
+  {topic:"الأسئلة الجوهرية قبل العرض",ch:"ch7",imp:"High"},
+  {topic:"عناصر العرض التقديمي المتكامل",ch:"ch7",imp:"High"},
+  {topic:"مراحل الاتصال خلال العرض",ch:"ch7",imp:"High"},
+  {topic:"تطبيق: مسائل بيئة العمل",ch:"ch_app",imp:"High"},
+  {topic:"أسئلة تكاملية متقدمة",ch:"ch_app",imp:"High"},
+];
+
+const CHAPTERS=[
+  {id:'ch1',label:'📘 المحور 1: مفهوم التواصل وعناصره وأشكاله'},
+  {id:'ch2',label:'📗 المحور 2: مقومات ومبادئ التواصل'},
+  {id:'ch3',label:'📙 المحور 3: معوقات التواصل'},
+  {id:'ch4',label:'📕 المحور 4: مهارة الاستماع والإنصات'},
+  {id:'ch5',label:'📓 المحور 5: مهارة الحديث والتحدث'},
+  {id:'ch6',label:'📔 المحور 6: مهارة الكتابة'},
+  {id:'ch7',label:'📒 المحور 7: مهارة العرض والتقديم'},
+  {id:'ch_app',label:'🔬 أسئلة تطبيقية وتكاملية'},
+];
+
+let S={mode:'study',questions:[],idx:0,answers:{},submitted:false,incorrectBank:[],timerInt:null};
+
+function init(){
+  buildCoverage();
+  buildChSel();
+  try{const s=sessionStorage.getItem('cs_inc');if(s)S.incorrectBank=JSON.parse(s);}catch(e){}
+  updateHome();
+}
+
+function updateHome(){
+  document.getElementById('incorrectCount').textContent=S.incorrectBank.length;
+  const b=document.getElementById('retryBtn');
+  b.style.display=S.incorrectBank.length>0?'inline-flex':'none';
+}
+
+function saveInc(){
+  sessionStorage.setItem('cs_inc',JSON.stringify(S.incorrectBank));
+  updateHome();
+}
+
+function buildCoverage(){
+  const tbody=document.getElementById('coverTbody');
+  const topicCnt={};
+  QB.forEach(q=>{if(!topicCnt[q.topic])topicCnt[q.topic]=0;topicCnt[q.topic]++;});
+  COVERAGE_DATA.forEach((c,i)=>{
+    const cnt=topicCnt[c.topic]||0;
+    const pct=((cnt/QB.length)*100).toFixed(1);
+    const ic=c.imp==='High'?'badge-h':c.imp==='Medium'?'badge-m':'badge-l';
+    const it=c.imp==='High'?'عالية':c.imp==='Medium'?'متوسطة':'منخفضة';
+    tbody.innerHTML+=`<tr><td>${i+1}</td><td>${c.topic}</td><td>${cnt}</td><td>${pct}%</td><td><span class="badge ${ic}">${it}</span></td></tr>`;
+  });
+}
+
+function buildChSel(){
+  const wrap=document.getElementById('chSel');
+  CHAPTERS.forEach(ch=>{
+    const cnt=QB.filter(q=>q.ch===ch.id).length;
+    const btn=document.createElement('button');
+    btn.className='ch-btn';
+    btn.innerHTML=`${ch.label}<span class="ch-count">${cnt} سؤال</span>`;
+    btn.onclick=()=>startQuiz('study',ch.id);
+    wrap.appendChild(btn);
+  });
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function showCoverage(){showScreen('coverageScreen');}
+
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+function startQuiz(mode,chFilter){
+  clearInterval(S.timerInt);
+  document.getElementById('headerTimer').style.display='none';
+  S.mode=mode; S.answers={}; S.submitted=false; S.idx=0;
+  let pool=chFilter==='all'?[...QB]:QB.filter(q=>q.ch===chFilter);
+  S.questions=shuffle(pool);
+  if(!S.questions.length){showToast('لا توجد أسئلة!');return;}
+  buildDots(); renderQ(); showScreen('quizScreen');
+  const mb=document.getElementById('modeBadge');
+  const sb=document.getElementById('submitBtn');
+  if(mode==='exam'){mb.textContent='✏️ وضع الامتحان';sb.style.display='inline-flex';startTimer();}
+  else{mb.textContent='📖 وضع الدراسة';sb.style.display='none';}
+}
+
+function startRetry(){
+  if(!S.incorrectBank.length){showToast('لا توجد أسئلة خاطئة!');return;}
+  clearInterval(S.timerInt);
+  S.mode='study'; S.answers={}; S.submitted=false; S.idx=0;
+  S.questions=shuffle(QB.filter(q=>S.incorrectBank.includes(q.id)));
+  document.getElementById('modeBadge').textContent='🔁 مراجعة الخاطئة';
+  document.getElementById('submitBtn').style.display='none';
+  document.getElementById('headerTimer').style.display='none';
+  buildDots(); renderQ(); showScreen('quizScreen');
+}
+
+const LT=['أ','ب','ج','د'];
+
+function buildDots(){
+  const w=document.getElementById('qDots'); w.innerHTML='';
+  S.questions.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='q-dot'+(i===0?' current':'');
+    d.id=`dot${i}`; d.textContent=i+1;
+    d.onclick=()=>goTo(i);
+    w.appendChild(d);
+  });
+}
+
+function renderQ(){
+  const q=S.questions[S.idx]; const tot=S.questions.length;
+  const answered=Object.keys(S.answers).length;
+  const correct=Object.values(S.answers).filter(a=>a.ok).length;
+  document.getElementById('qCounter').textContent=`السؤال ${S.idx+1} من ${tot}`;
+  document.getElementById('progBar').style.width=`${((S.idx+1)/tot)*100}%`;
+  document.getElementById('topicLbl').textContent=`📌 ${q.topic}`;
+  document.getElementById('quizStats').innerHTML=`✅ ${correct} &nbsp;❌ ${answered-correct}`;
+  document.getElementById('qText').innerHTML=`<span class="q-num">${S.idx+1}</span> ${q.text}`;
+  const ul=document.getElementById('optsList'); ul.innerHTML='';
+  const ua=S.answers[q.id];
+  q.opts.forEach((opt,oi)=>{
+    const li=document.createElement('li');
+    li.className='opt';
+    li.innerHTML=`<span class="opt-letter">${LT[oi]}</span><span>${opt}</span>`;
+    if(ua!==undefined){
+      li.classList.add('opt-disabled');
+      if(oi===q.ans)li.classList.add('opt-correct');
+      else if(oi===ua.sel&&oi!==q.ans)li.classList.add('opt-wrong');
+    }else{li.onclick=()=>pick(oi);}
+    ul.appendChild(li);
+  });
+  const eb=document.getElementById('expBox');
+  if(ua!==undefined&&(S.mode==='study'||S.submitted)){
+    eb.style.display='block';
+    eb.innerHTML=`<strong>💡 التفسير:</strong> ${q.exp}`;
+  }else{eb.style.display='none';}
+  updDots();
+  document.getElementById('prevBtn').disabled=S.idx===0;
+  document.getElementById('nextBtn').disabled=S.idx===tot-1;
+}
+
+function pick(oi){
+  if(S.submitted)return;
+  const q=S.questions[S.idx];
+  if(S.answers[q.id]!==undefined)return;
+  const ok=oi===q.ans;
+  S.answers[q.id]={sel:oi,ok};
+  if(!ok){if(!S.incorrectBank.includes(q.id))S.incorrectBank.push(q.id);}
+  else{S.incorrectBank=S.incorrectBank.filter(id=>id!==q.id);}
+  saveInc(); renderQ();
+  if(S.mode==='study')setTimeout(()=>{if(S.idx<S.questions.length-1)navigate(1);},ok?900:1700);
+}
+
+function navigate(d){S.idx=Math.max(0,Math.min(S.questions.length-1,S.idx+d));renderQ();}
+function goTo(i){S.idx=i;renderQ();}
+
+function updDots(){
+  S.questions.forEach((q,i)=>{
+    const d=document.getElementById(`dot${i}`);if(!d)return;
+    d.className='q-dot';
+    if(i===S.idx)d.classList.add('current');
+    const a=S.answers[q.id];
+    if(a!==undefined){
+      if(S.mode==='study'||S.submitted)d.classList.add(a.ok?'dot-correct':'dot-wrong');
+      else d.classList.add('answered');
+    }
+  });
+}
+
+function submitExam(){
+  const un=S.questions.filter(q=>S.answers[q.id]===undefined).length;
+  if(un>0&&!confirm(`تبقى ${un} سؤال/أسئلة بدون إجابة. هل تريد الإنهاء والاطلاع على النتائج؟`))return;
+  S.submitted=true;clearInterval(S.timerInt);
+  document.getElementById('headerTimer').style.display='none';
+  showResults();
+}
+
+function confirmExit(){
+  if(confirm('هل تريد الخروج من الاختبار؟')){
+    clearInterval(S.timerInt);
+    document.getElementById('headerTimer').style.display='none';
+    showScreen('homeScreen');
+  }
+}
+
+function startTimer(){
+  let rem=S.questions.length*75;
+  const el=document.getElementById('headerTimer');
+  el.style.display='block';el.className='timer';
+  const tick=()=>{
+    const m=Math.floor(rem/60),s=rem%60;
+    el.textContent=`⏱ ${m}:${s.toString().padStart(2,'0')}`;
+    el.className='timer';
+    if(rem<=300)el.classList.add('t-warn');
+    if(rem<=60)el.classList.add('t-danger');
+    if(rem<=0){clearInterval(S.timerInt);showToast('⏰ انتهى الوقت!');S.submitted=true;showResults();}
+    rem--;
+  };
+  tick();S.timerInt=setInterval(tick,1000);
+}
+
+function showResults(){
+  showScreen('resultsScreen');
+  const qs=S.questions,tot=qs.length;
+  const ok=qs.filter(q=>S.answers[q.id]?.ok).length;
+  const err=qs.filter(q=>S.answers[q.id]&&!S.answers[q.id].ok).length;
+  const skip=tot-ok-err;
+  const pct=Math.round((ok/tot)*100);
+  document.getElementById('resPct').textContent=pct+'%';
+  document.getElementById('rTot').textContent=tot;
+  document.getElementById('rOk').textContent=ok;
+  document.getElementById('rErr').textContent=err;
+  document.getElementById('rSkip').textContent=skip;
+  let grade,msg;
+  if(pct>=95){grade='ممتاز جداً 🏆';msg='أداء استثنائي! أنت مستعد تماماً للامتحان الحقيقي.';}
+  else if(pct>=85){grade='ممتاز 🌟';msg='أداء رائع جداً! راجع الأسئلة الخاطئة للوصول للكمال.';}
+  else if(pct>=75){grade='جيد جداً 👍';msg='أداء جيد، راجع المحاور التي أخفقت فيها.';}
+  else if(pct>=65){grade='جيد 📚';msg='تحتاج مراجعة أعمق لبعض المحاور. أعد الأسئلة الخاطئة.';}
+  else if(pct>=50){grade='مقبول ⚠️';msg='راجع المادة مجدداً وركز على المحاور الأساسية.';}
+  else{grade='يحتاج مراجعة 📖';msg='ادرس المادة بشكل كامل وابدأ بالمحاور الأساسية.';}
+  document.getElementById('resGrade').textContent=grade;
+  document.getElementById('resMsg').textContent=msg;
+  buildChPerf();buildRevList('all');
+  document.getElementById('retryResBtn').style.display=S.incorrectBank.length>0?'inline-flex':'none';
+}
+
+function buildChPerf(){
+  const chs={
+    ch1:{name:'م1: مفهوم التواصل وعناصره وأشكاله',t:0,c:0},
+    ch2:{name:'م2: مقومات ومبادئ التواصل',t:0,c:0},
+    ch3:{name:'م3: معوقات التواصل',t:0,c:0},
+    ch4:{name:'م4: مهارة الاستماع والإنصات',t:0,c:0},
+    ch5:{name:'م5: مهارة الحديث والتحدث',t:0,c:0},
+    ch6:{name:'م6: مهارة الكتابة',t:0,c:0},
+    ch7:{name:'م7: مهارة العرض والتقديم',t:0,c:0},
+    ch_app:{name:'أسئلة تطبيقية وتكاملية',t:0,c:0},
+  };
+  S.questions.forEach(q=>{
+    if(!chs[q.ch])return;
+    chs[q.ch].t++;
+    if(S.answers[q.id]?.ok)chs[q.ch].c++;
+  });
+  const div=document.getElementById('chPerfDiv');div.innerHTML='';
+  Object.values(chs).forEach(ch=>{
+    if(!ch.t)return;
+    const pct=Math.round((ch.c/ch.t)*100);
+    const bc=pct>=70?'cb-good':pct>=50?'cb-med':'cb-bad';
+    div.innerHTML+=`<div class="ch-row">
+      <div class="ch-lbl"><span>${ch.name}</span><span>${ch.c}/${ch.t} (${pct}%)</span></div>
+      <div class="ch-bar-wrap"><div class="ch-bar ${bc}" style="width:${pct}%"></div></div>
+    </div>`;
+  });
+}
+
+function buildRevList(filter){
+  const ul=document.getElementById('revList');ul.innerHTML='';
+  S.questions.forEach((q,i)=>{
+    const a=S.answers[q.id];
+    const isOk=a?.ok, isSkip=a===undefined;
+    if(filter==='ok'&&!isOk)return;
+    if(filter==='wrong'&&(isOk||isSkip))return;
+    if(filter==='skip'&&!isSkip)return;
+    const cls=isSkip?'rev-skip':isOk?'rev-ok':'rev-err';
+    const uTxt=isSkip?'لم يُجَب':`${LT[a.sel]}) ${q.opts[a.sel]}`;
+    const okTxt=`${LT[q.ans]}) ${q.opts[q.ans]}`;
+    const uc=isSkip?'':isOk?'c-ok':'c-err';
+    ul.innerHTML+=`<div class="rev-item ${cls}">
+      <div class="rev-q"><span class="q-num">${i+1}</span> ${q.text}</div>
+      <div class="rev-ans">
+        <div class="rev-row"><span class="rev-lbl">📌 الموضوع:</span><span style="color:#777;font-size:.8rem">${q.topic}</span></div>
+        <div class="rev-row"><span class="rev-lbl">إجابتك:</span><span class="${uc}">${uTxt}</span></div>
+        <div class="rev-row"><span class="rev-lbl">الإجابة الصحيحة:</span><span class="c-ok">${okTxt}</span></div>
+      </div>
+      <div class="rev-exp">💡 ${q.exp}</div>
+    </div>`;
+  });
+  if(!ul.innerHTML)ul.innerHTML='<div style="text-align:center;color:#999;padding:20px">لا توجد أسئلة في هذه الفئة.</div>';
+}
+
+function filterRev(f,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');buildRevList(f);
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+init();
+</script>
+</body>
+</html>
